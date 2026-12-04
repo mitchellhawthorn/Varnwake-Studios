@@ -1,4 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <defs><linearGradient id="metal" x2=".85" y2="1"><stop stop-color="#f3dfb0"/><stop offset="1" stop-color="#9c7441"/></linearGradient></defs>
-  <path fill="url(#metal)" d="M1 8h11l12 23L36 8h11L24 44zM16 8h6l2 4 2-4h6l-8 16z"/>
+  <defs>
+    <linearGradient id="metal" x2=".82" y2="1">
+      <stop stop-color="#fff0cd"/>
+      <stop offset=".5" stop-color="#d8b479"/>
+      <stop offset="1" stop-color="#a87843"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#metal)" d="M1 8h10l13 24L37 8h10L24 46zM15 8h6l3 5 3-5h6l-9 17z"/>
+  <path fill="#f5dba8" d="M1 8h10l13 24v5L8 11H3zM37 8h10l-2 3h-6L24 37v-5z"/>
 </svg>

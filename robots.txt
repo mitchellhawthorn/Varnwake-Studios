@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mitchellhawthorn.github.io/Varnwake-Studios/sitemap.xml
+Sitemap: https://varnwake.com/sitemap.xml
