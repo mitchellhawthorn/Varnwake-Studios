@@ -1,0 +1,91 @@
+[
+  {
+    "id": "multiply-mayhem",
+    "slug": "multiply-mayhem",
+    "title": "Multiply Mayhem",
+    "logo": null,
+    "status": "In development",
+    "featured": true,
+    "category": "Arcade action",
+    "tagline": "From sticks and stones to laser dinosaurs.",
+    "short_description": "One finger. Endless mayhem. Start with a single primitive bowman and evolve into an increasingly ridiculous army.",
+    "description": [
+      "Multiply Mayhem starts with one primitive bowman. The idea is simple: multiply your forces, discover stronger weapons and see what your army turns into next.",
+      "The team is exploring a progression from primitive warriors through medieval and modern warfare to rocket-launching gorillas and laser-firing dinosaurs."
+    ],
+    "development_targets": [
+      [
+        "One finger, short rounds",
+        "The design aims for effortless controls and quick, replayable battles."
+      ],
+      [
+        "Multiply and evolve",
+        "Grow an army quickly and discover increasingly powerful weapons and unexpected creature transformations."
+      ],
+      [
+        "Different battles each run",
+        "Procedural variation and stylised combat effects are part of the creative direction."
+      ]
+    ],
+    "hero": {
+      "src": "assets/mayhem-1440.webp",
+      "variants": [
+        [
+          640,
+          "assets/mayhem-640.webp"
+        ],
+        [
+          960,
+          "assets/mayhem-960.webp"
+        ],
+        [
+          1440,
+          "assets/mayhem-1440.webp"
+        ]
+      ],
+      "width": 1440,
+      "height": 960,
+      "alt": "A lone archer faces a giant armoured dinosaur in a dusty miniature battlefield",
+      "credit": "Concept artwork"
+    },
+    "thumbnail": {
+      "src": "assets/mayhem-960.webp",
+      "variants": [
+        [
+          640,
+          "assets/mayhem-640.webp"
+        ],
+        [
+          960,
+          "assets/mayhem-960.webp"
+        ]
+      ],
+      "width": 960,
+      "height": 640,
+      "alt": "A lone archer faces a giant armoured dinosaur",
+      "credit": "Concept artwork"
+    },
+    "social_image": "assets/mayhem-social.jpg",
+    "screenshots": [],
+    "trailer": null,
+    "platforms": {
+      "android": {
+        "available": false,
+        "url": null
+      },
+      "ios": {
+        "available": false,
+        "url": null
+      },
+      "browser": {
+        "available": false,
+        "url": null
+      }
+    },
+    "support": {
+      "url": "support/",
+      "label": "Studio support"
+    },
+    "description_heading": "Build a ridiculous army"
+  }
+]

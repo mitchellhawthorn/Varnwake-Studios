@@ -1,0 +1,106 @@
+.arcade-page, .arcade-home {
+  --arcade-gold: #e3c28a;
+  --arcade-panel: #162123;
+  --arcade-line: #555048;
+}
+.portfolio-role {
+  margin: 0 0 .35rem;
+  color: var(--muted);
+  font-size: .85rem;
+}
+.arcade-home, .arcade-library {
+  border-block: 1px solid var(--arcade-line);
+  background: var(--arcade-panel);
+}
+.arcade-intro {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+.arcade-intro h2 { max-width: 23ch; }
+.arcade-intro p { max-width: 42ch; }
+.arcade-tagline {
+  margin-block: .8rem .3rem;
+  color: var(--arcade-gold);
+  font: italic clamp(1.25rem, 3.4vw, 2.45rem)/1.2 Georgia, serif;
+}
+.arcade-pillars {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.arcade-pillars li {
+  display: grid;
+  gap: .18rem;
+  padding: .8rem 0 .8rem 1rem;
+  border-left: 1px solid var(--arcade-gold);
+}
+.arcade-pillars strong { color: var(--ivory); }
+.arcade-pillars span { color: var(--muted); }
+.arcade-home .arcade-card, .arcade-grid { margin-top: 2rem; }
+.arcade-grid { display: grid; gap: 1.25rem; }
+.arcade-card {
+  position: relative;
+  border-color: var(--arcade-line);
+}
+.arcade-card .card-copy { padding-right: 3rem; }
+.arcade-card h3 a { color: var(--ivory); text-decoration: none; }
+.arcade-card h3 a::after { position: absolute; inset: 0; content: ""; }
+.arcade-card h3 a:focus-visible { outline: none; }
+.arcade-card:focus-within { outline: 2px solid var(--arcade-gold); outline-offset: 4px; }
+.card-arrow {
+  position: absolute;
+  bottom: 1.15rem;
+  right: 1.15rem;
+  color: var(--arcade-gold);
+  font-size: 1.35rem;
+  pointer-events: none;
+}
+.arcade-card .card-art img { object-position: 65% center; }
+.arcade-hero {
+  overflow: hidden;
+  border-bottom: 1px solid var(--arcade-line);
+  background: #13191a;
+}
+.arcade-hero-inner {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  padding-block: clamp(2.5rem, 7vw, 6rem);
+}
+.arcade-hero h1 {
+  font-size: clamp(3.35rem, 8.4vw, 7.5rem);
+}
+.arcade-hero p:not(.eyebrow):not(.arcade-tagline) { max-width: 35ch; }
+.arcade-hero-art {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--arcade-line);
+  aspect-ratio: 3 / 2;
+}
+.arcade-hero-art img { width: 100%; height: 100%; object-fit: cover; }
+.arcade-back { margin: 0 0 1.2rem; }
+.arcade-target-heading { margin-top: 2.5rem; font-size: clamp(1.8rem, 4vw, 2.8rem); }
+.arcade-targets article { border-color: var(--arcade-line); }
+.arcade-library video { display: block; width: 100%; max-width: 60rem; margin-block: 1.5rem; }
+.arcade-media-grid { display: grid; gap: 1rem; margin-block: 1.5rem; }
+.arcade-media-grid figure { position: relative; margin: 0; }
+.arcade-media-grid figcaption { color: var(--muted); padding-block: .5rem; }
+@media (min-width: 48rem) {
+  .arcade-intro { grid-template-columns: 1.3fr 1fr; }
+  .arcade-grid, .arcade-media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .arcade-card.is-featured {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    grid-column: 1 / -1;
+    align-items: center;
+  }
+  .arcade-hero-inner { grid-template-columns: 2fr 3fr; }
+  .arcade-hero-art { margin-right: clamp(-3rem, -2vw, 0rem); }
+}
+@media (min-width: 68rem) {
+  .arcade-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arcade-hero-art img { animation: atmosphere 3s ease-out both; }
+}

@@ -58,3 +58,35 @@ The 404 links and styles use host-root paths for the custom domain.
   trailer panel with a native video with controls, `preload="none"`, a verified
   poster and captions where applicable. Keep game concept artwork labeled
   wherever it appears.
+
+## Boredom Slayers catalogue
+
+Edit `arcade/catalogue.json` and run `python3 scripts/build-arcade.py`
+from the repository root. Commit the catalogue and generated HTML and sitemap.
+The catalogue produces the arcade library, game pages and homepage showcase.
+The first featured entry supplies the homepage and library hero.
+Each entry requires a unique ID and slug. A removed or renamed entry also needs
+its old generated route removed or redirected. GitHub Pages serves the committed
+files directly, and visitors can browse with JavaScript disabled.
+
+Only mark a platform available after checking the approved live release. Supply
+the verified Google Play or App Store HTTPS URL, or a separately approved,
+tested browser URL. The renderer omits platform buttons when unavailable.
+
+### Multiply Mayhem media brief for Maya
+
+Send Studio HQ approved assets from an identified build, with the version,
+capture date, platform, feature shown and any restrictions on public use.
+
+| Asset | Delivery specification |
+| --- | --- |
+| Hero artwork | 2400 × 1600 px or larger, 3:2 PNG or high-quality JPEG. Keep the subject inside the centre 70% for narrow crops. Identify concept art explicitly. |
+| Card and social crops | 1600 × 900 px card master and 1200 × 630 px social crop. Keep subjects clear of the lower-right concept label. |
+| Optional game logo | Transparent PNG, at least 1200 px wide. Supply a light-on-dark version. |
+| Gameplay screenshots | 3–6 native-resolution captures, at least 1080 px on the short edge where supported. Preserve the real orientation and UI. Include brief descriptions. |
+| Gameplay trailer | 15–30 seconds, H.264 MP4 with AAC if audio is present, 1080p in native orientation, 30 or 60 fps. Supply a poster frame and English WebVTT captions for speech or meaningful audio. |
+
+Web delivery uses responsive WebP artwork, lazy-loaded captures and a native
+video player with preload disabled. Keep the current concept labels until HQ
+approves replacements. The first-game showcase uses concept artwork and
+development targets while verified gameplay assets are pending.

@@ -6,4 +6,8 @@
   <url><loc>https://varnwake.com/about/</loc></url>
   <url><loc>https://varnwake.com/support/</loc></url>
   <url><loc>https://varnwake.com/legal/</loc></url>
+  <!-- arcade:start -->
+  <url><loc>https://varnwake.com/arcade/</loc></url>
+  <url><loc>https://varnwake.com/arcade/multiply-mayhem/</loc></url>
+  <!-- arcade:end -->
 </urlset>
