@@ -16,6 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/emblem.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
+<style>.prose a { overflow-wrap: anywhere; }</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -30,7 +31,7 @@
 <div class="prose">
 <p>Effective <time datetime="2026-12-24">24 December 2026</time></p>
 <p class="lead">You can play Chainfall offline without creating a Chainfall account. Your progress stays on your device. Optional commercial testing uses Google services that can process information outside your device.</p>
-<p>This policy covers Chainfall for Android (<code>com.varnwake.chainfall</code>). Varnwake Studios develops the game and is responsible for the information we process. The standard offline build has no advertising or billing integration. The separate commercial test build includes Google software. Live ads and real purchases are disabled.</p>
+<p>This policy covers Chainfall for Android (<code>com.varnwake.<wbr>chainfall</code>). Varnwake Studios is the name we use to develop and support Chainfall. For privacy questions, email <a href="mailto:varnwakestudios@gmail.com">varnwakestudios@gmail.com</a>. The standard offline build has no advertising or billing integration. The separate commercial test build includes Google software. Live ads and real purchases are disabled.</p>
 
 <h2>What stays on your device</h2>
 <p>Chainfall saves progress, scores, settings, equipment, cosmetic ownership and any local troubleshooting records on your device. We do not send gameplay records to a studio analytics service. Your device or platform may make backups according to your settings.</p>
@@ -44,19 +45,22 @@
 
 <h2>Google Play test purchases</h2>
 <p>Google Play handles checkout for designated licence testers. We do not receive payment card details. Play receives the selected product and a coded tester identifier. To verify and restore an item, the provisioned test app sends the product ID, purchase token and tester authentication to the verification service over HTTPS. The service checks the order with Google Play, including whether it is a test purchase.</p>
-<p>To prevent duplicate grants and reconcile refunds, the service records a fingerprint of the purchase token, the product, a coded tester ID and fingerprints of voided purchases. These codes can be linked to a tester. The test profile is separate from ordinary progress.</p>
+<p>To prevent duplicate grants and reconcile refunds, the service records a fingerprint of the purchase token, the product, a coded tester ID and fingerprints of voided purchases. These codes can be linked to a tester. The verification database stores a fingerprint rather than the original purchase token. The test profile is separate from ordinary progress.</p>
 
 <h2>How reward verification works</h2>
 <p>The app saves a random claim code before showing an ad. When a verification service is connected, it receives the code and tester authentication. Google receives a fingerprint of the claim code. Where server verification is configured, Google sends a signed message containing that fingerprint, a transaction ID, the time, the ad unit and the reward details. The service checks the signature and records the claim fingerprint, coded tester ID, transaction ID and times to prevent repeat payments and recover interrupted claims.</p>
 <p>Your score and shard balance are not part of this verification request. A playback signal alone cannot grant a reward. Google’s sample ads cannot send a verified reward to a studio-selected server.</p>
 
 <h2>Storage, sharing and retention</h2>
-<p>Local records remain until replaced or removed. For connected tests, we use verification records to restore items, resolve disputes, check cancellations and prevent repeated claims. An unconfirmed reward reservation expires after 48 hours on synchronisation. Expiry does not erase the server record. The verification software has no automatic deletion schedule. Records remain until manually removed, subject to applicable legal obligations.</p>
+<p>Local records remain until replaced or removed. For connected tests, we use verification records to restore items, resolve disputes, check cancellations and prevent repeated claims. When the game synchronises, it stops checking an unconfirmed reward reservation that is more than 48 hours old. Expiry does not erase the server record. The verification software has no automatic deletion schedule. Records remain until manually removed, subject to applicable legal obligations.</p>
 <p>Google processes information under its own policies and may process it outside your country. The studio’s verification service is separate from Google. Clearing the game does not cancel an order or delete data from either service.</p>
+
+<h2>When you contact us</h2>
+<p>We receive your email address, message and any attachments through Gmail. We use them to answer your question, investigate the issue or handle your privacy request. Messages stay in the support mailbox until deleted. You can ask us to remove correspondence using the same email address.</p>
 
 <h2>Your rights and privacy requests</h2>
 <p>Depending on where you live, you may have rights to access, correct, delete or receive a copy of your information, restrict or object to processing, withdraw consent and complain to your local privacy regulator. In Australia you can contact the <a href="https://www.oaic.gov.au/privacy/privacy-complaints">Office of the Australian Information Commissioner</a>.</p>
-<p>For a private request about a test build, contact Varnwake Studios through the person or channel that provided your test invitation. Identify Chainfall and the version you used. We may need to verify your request. Never post personal details publicly or send passwords, payment details, purchase tokens or complete save files.</p>
+<p>For privacy requests, including access or deletion, email <a href="mailto:varnwakestudios@gmail.com">varnwakestudios@gmail.com</a> with the subject “Chainfall privacy”. Identify Chainfall and the version you used. We may need to verify your request. Never post personal details publicly or send passwords, payment details, purchase tokens or complete save files.</p>
 <p><a class="text-link" href="/chainfall/">Back to Chainfall ↗</a></p>
 </div>
 </section>
