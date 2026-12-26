@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""Regression checks for the Boredom Slayers static site generator."""
+from __future__ import annotations
+
+import hashlib
+import json
+import shutil
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+GENERATOR = ROOT / "scripts/build-arcade.py"
+FORBIDDEN_AFTERBELL = "Prestigious flagship fantasy action RPG"
+OFFICIAL_TESTER_FORM = (
+    "https://docs.google.com/forms/d/e/1FAIpQLSdCuX5FF9PGOnP4brZdKUFKvss7uSXavwnsLIVbZmPCuW8E_w/viewform"
+)
+OFFICIAL_TESTER_GROUP = "boredom-slayers-android-testers@googlegroups.com"
+PLACEHOLDER_TESTER_CTAS = (
+    "Email the studio to register",
+    "The approved Google Form URL is not published yet",
+    "mailto:varnwakestudios@gmail.com?subject=Android%20tester%20registration",
+)
+TESTER_PAGES = (
+    "index.html",
+    "arcade/index.html",
+    "press/index.html",
+    "chainfall/index.html",
+    "arcade/multiply-mayhem/index.html",
+    "arcade/shred-everything/index.html",
+    "arcade/dig-to-hell/index.html",
+)
+
+
+def copy_site(destination: Path) -> None:
+    ignore = shutil.ignore_patterns(".git", "__pycache__", "*.pyc")
+    shutil.copytree(ROOT, destination, ignore=ignore, dirs_exist_ok=True)
+
+
+def run_build(site: Path, *extra: str) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        ["python3", str(site / "scripts/build-arcade.py"), "--root", str(site), *extra],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+
+
+def digest_generated(site: Path) -> str:
+    hasher = hashlib.sha256()
+    files = [
+        "index.html",
+        "arcade/index.html",
+        "chainfall/index.html",
+        "arcade/multiply-mayhem/index.html",
+        "arcade/shred-everything/index.html",
+        "arcade/dig-to-hell/index.html",
+        "sitemap.xml",
+    ]
+    for relative in files:
+        hasher.update(relative.encode())
+        hasher.update((site / relative).read_bytes())
+    return hasher.hexdigest()
+
+
+class SiteRegressionTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.site = Path(self.temp.name) / "site"
+        copy_site(self.site)
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def load_games(self):
+        return json.loads((self.site / "arcade/games.json").read_text())
+
+    def save_games(self, payload):
+        (self.site / "arcade/games.json").write_text(json.dumps(payload, indent=2) + "\n")
+
+    def test_deterministic_build(self):
+        first = run_build(self.site)
+        self.assertEqual(first.returncode, 0, first.stderr)
+        digest_one = digest_generated(self.site)
+        second = run_build(self.site)
+        self.assertEqual(second.returncode, 0, second.stderr)
+        self.assertEqual(digest_one, digest_generated(self.site))
+
+    def test_empty_catalogue_fallback(self):
+        self.save_games({"schema_version": "2.0", "games": []})
+        result = run_build(self.site)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        arcade = (self.site / "arcade/index.html").read_text()
+        home = (self.site / "index.html").read_text()
+        self.assertIn("catalogue is being prepared", arcade)
+        self.assertIn("No arcade titles are listed yet.", home)
+        self.assertTrue((self.site / "chainfall/privacy.html").exists())
+
+    def test_unsafe_route_override_rejected(self):
+        payload = self.load_games()
+        payload["games"][1]["routeOverride"] = "../about/"
+        payload["games"][1]["route_override"] = "../about/"
+        self.save_games(payload)
+        result = run_build(self.site, "--check")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("routeOverride", result.stderr + result.stdout)
+
+        payload = self.load_games()
+        payload["games"][1]["route_override"] = "/about/"
+        self.save_games(payload)
+        result = run_build(self.site, "--check")
+        self.assertNotEqual(result.returncode, 0)
+
+        payload = self.load_games()
+        payload["games"][1]["route_override"] = "legal/terms"
+        self.save_games(payload)
+        result = run_build(self.site, "--check")
+        self.assertNotEqual(result.returncode, 0)
+
+    def test_privacy_terms_and_compliance_preserved(self):
+        result = run_build(self.site)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for relative in (
+            "chainfall/privacy.html",
+            "multiply-mayhem/privacy.html",
+            "shred-everything/privacy.html",
+            "dig-to-hell/privacy.html",
+            "legal/terms.html",
+            "app-ads.txt",
+            "robots.txt",
+            "CNAME",
+        ):
+            self.assertTrue((self.site / relative).exists(), relative)
+        sitemap = (self.site / "sitemap.xml").read_text()
+        for needle in (
+            "https://varnwake.com/chainfall/privacy",
+            "https://varnwake.com/multiply-mayhem/privacy",
+            "https://varnwake.com/shred-everything/privacy",
+            "https://varnwake.com/dig-to-hell/privacy",
+            "https://varnwake.com/legal/terms",
+        ):
+            self.assertIn(needle, sitemap)
+        chainfall = (self.site / "chainfall/index.html").read_text()
+        mayhem = (self.site / "arcade/multiply-mayhem/index.html").read_text()
+        self.assertIn("chainfall/privacy", chainfall)
+        self.assertIn("multiply-mayhem/privacy", mayhem)
+        legal = (self.site / "legal/index.html").read_text()
+        self.assertIn("/legal/terms", legal)
+        self.assertIn("pub-9880182105205228", (self.site / "app-ads.txt").read_text())
+
+    def test_release_status_transitions(self):
+        payload = self.load_games()
+        chainfall = payload["games"][0]
+        for stage, label in (
+            ("internal-testing", "Internal testing"),
+            ("closed-testing", "Closed testing"),
+            ("available", "Available"),
+        ):
+            chainfall["release_stage"] = stage
+            chainfall["status"] = f"{label} (Android)" if stage != "available" else "Available"
+            self.save_games(payload)
+            result = run_build(self.site)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            page = (self.site / "chainfall/index.html").read_text()
+            arcade = (self.site / "arcade/index.html").read_text()
+            self.assertIn(chainfall["status"], page)
+            self.assertIn(f'data-stage="{stage}"', arcade)
+            self.assertIn(label if stage != "available" else "Available", arcade)
+
+    def test_safe_pruning_spares_manual_privacy_files(self):
+        first = run_build(self.site)
+        self.assertEqual(first.returncode, 0, first.stderr)
+        stale_dir = self.site / "arcade/legacy-title"
+        stale_dir.mkdir(parents=True, exist_ok=True)
+        generated = stale_dir / "index.html"
+        privacy = stale_dir / "privacy.html"
+        generated.write_text("<!-- Generated by scripts/build-arcade.py -->\n<p>stale</p>\n")
+        privacy.write_text("<p>manual privacy</p>\n")
+        manifest = json.loads((self.site / "arcade/generated-manifest.json").read_text())
+        manifest["files"].append("arcade/legacy-title/index.html")
+        (self.site / "arcade/generated-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+        result = run_build(self.site)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse(generated.exists())
+        self.assertTrue(privacy.exists())
+        self.assertEqual(privacy.read_text(), "<p>manual privacy</p>\n")
+        self.assertTrue((self.site / "chainfall/privacy.html").exists())
+        self.assertTrue((self.site / "multiply-mayhem/privacy.html").exists())
+
+    def test_afterbell_copy_and_homepage_tester_cta(self):
+        result = run_build(self.site)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        home = (self.site / "index.html").read_text()
+        self.assertNotIn(FORBIDDEN_AFTERBELL, home)
+        self.assertIn("Our flagship fantasy action RPG.", home)
+        self.assertIn("Register for Android testing", home)
+        self.assertIn('id="android-beta-signup"', home)
+        for path in self.site.rglob("*"):
+            if path.suffix in {".html", ".json", ".md"}:
+                self.assertNotIn(FORBIDDEN_AFTERBELL, path.read_text(errors="ignore"))
+
+    def test_trailers_are_wired(self):
+        result = run_build(self.site)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        mayhem = (self.site / "arcade/multiply-mayhem/index.html").read_text()
+        self.assertIn("assets/media/trailers/multiply-mayhem-preview.mp4", mayhem)
+        self.assertIn('preload="metadata"', mayhem)
+        self.assertIn("Gameplay summary", mayhem)
+        self.assertIn("<video", mayhem)
+
+    def test_official_tester_form_replaces_placeholder_ctas(self):
+        result = run_build(self.site)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        config = json.loads((self.site / "arcade/site-config.json").read_text())
+        self.assertEqual(config.get("testerFormUrl"), OFFICIAL_TESTER_FORM)
+        self.assertEqual(config.get("testerGroupEmail"), OFFICIAL_TESTER_GROUP)
+        games = self.load_games()["games"]
+        for game in games:
+            self.assertIn("play_optin_url", game)
+            self.assertEqual(game.get("play_optin_url"), "")
+        for relative in TESTER_PAGES:
+            html = (self.site / relative).read_text()
+            self.assertIn(OFFICIAL_TESTER_FORM, html, relative)
+            self.assertIn('target="_blank"', html, relative)
+            self.assertIn('rel="noopener noreferrer"', html, relative)
+            self.assertIn("14 consecutive days", html, relative)
+            for placeholder in PLACEHOLDER_TESTER_CTAS:
+                self.assertNotIn(placeholder, html, f"{relative} still has {placeholder}")
+        home = (self.site / "index.html").read_text()
+        self.assertIn(OFFICIAL_TESTER_GROUP, home)
+
+
+if __name__ == "__main__":
+    unittest.main()
