@@ -28,7 +28,7 @@ a:hover { color: var(--ivory); }
 .brand small { display: block; margin-top: .25rem; color: var(--gold); font: 600 .58rem system-ui, sans-serif; letter-spacing: .38em; }
 nav { display: flex; flex-wrap: wrap; gap: .25rem clamp(.55rem, 2.4vw, 2.3rem); }
 nav a { padding: .5rem 0; color: var(--muted); text-decoration: none; font-size: .87rem; }
-nav a[aria-current="page"] { color: var(--gold); text-decoration: underline; text-decoration-thickness: 2px; }
+nav a[aria-current] { color: var(--gold); text-decoration: underline; text-decoration-thickness: 2px; }
 .studio-hero, .game-hero { position: relative; overflow: hidden; display: grid; align-items: center; isolation: isolate; background: #18171c; min-height: clamp(35rem, 73svh, 50rem); }
 .hero-art { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 52%; }
 .studio-hero::after, .game-hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #101013 2%, #101013df 30%, #1010133a 73%), linear-gradient(0deg, #101013, transparent 30%); }
@@ -124,8 +124,9 @@ p { margin: 1rem 0; color: var(--muted); }
   .masthead { width: 100%; gap: .3rem; padding-top: .65rem; }
   .masthead .brand { margin-inline: 1.25rem; }
   .masthead nav { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
-  .masthead nav a { display: grid; place-items: center; min-height: 44px; padding: .2rem 0; font-size: .8rem; }
-  .masthead nav a[aria-current="page"] { background: #211d19; }
+  .masthead nav a { display: grid; place-items: center; min-height: 44px; padding: .2rem 0; font-size: .78rem; }
+  .masthead nav a[aria-current] { background: #211d19; }
+  h1, h2, h3 { overflow-wrap: break-word; }
   .studio-hero h1 { font-size: clamp(3rem, 11vw, 5rem); }
   .game-hero h1 { font-size: clamp(3.5rem, 13vw, 5rem); }
   .hero-lockup { gap: .6rem; margin-bottom: .9rem; }

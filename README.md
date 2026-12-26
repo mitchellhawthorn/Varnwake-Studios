@@ -58,3 +58,19 @@ The 404 links and styles use host-root paths for the custom domain.
   trailer panel with a native video with controls, `preload="none"`, a verified
   poster and captions where applicable. Keep game concept artwork labeled
   wherever it appears.
+
+## Boredom Slayers catalogue
+
+Edit `arcade/catalogue.json` and `arcade/site-config.json`, then run
+`python3 scripts/build-arcade.py` from the repository root. Commit the
+catalogue, generated HTML and sitemap. Use `--check` to validate without
+writing, and `--prune` to remove orphaned `arcade/<slug>/` routes after a
+rename. Keep `/chainfall/privacy`, `app-ads.txt`, `robots.txt`, `CNAME` and
+existing compliance sitemap entries unchanged.
+
+Set `tester_optin_url` in `arcade/site-config.json` to an HTTPS Google Form
+or Google Groups URL when one is approved. Leave it empty to fall back to
+the studio support email. Tester addresses are never published on the site.
+
+Export web media from verified Launchpad captures with
+`python3 scripts/export-web-media.py` when source files are available.

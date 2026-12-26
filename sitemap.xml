@@ -7,4 +7,11 @@
   <url><loc>https://varnwake.com/support/</loc></url>
   <url><loc>https://varnwake.com/legal/</loc></url>
   <url><loc>https://varnwake.com/chainfall/privacy</loc></url>
+  <url><loc>https://varnwake.com/press/</loc></url>
+  <!-- arcade:start -->
+  <url><loc>https://varnwake.com/arcade/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://varnwake.com/arcade/multiply-mayhem/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://varnwake.com/arcade/shred-everything/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://varnwake.com/arcade/dig-to-hell/</loc><lastmod>2026-12-26</lastmod></url>
+  <!-- arcade:end -->
 </urlset>
