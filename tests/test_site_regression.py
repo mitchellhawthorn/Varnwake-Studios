@@ -146,7 +146,8 @@ class SiteRegressionTests(unittest.TestCase):
         self.assertIn("chainfall/privacy", chainfall)
         self.assertIn("multiply-mayhem/privacy", mayhem)
         legal = (self.site / "legal/index.html").read_text()
-        self.assertIn("/legal/terms", legal)
+        self.assertIn("/multiply-mayhem/privacy", legal)
+        self.assertIn("/chainfall/privacy", legal)
         self.assertIn("pub-9880182105205228", (self.site / "app-ads.txt").read_text())
 
     def test_release_status_transitions(self):
@@ -230,7 +231,9 @@ class SiteRegressionTests(unittest.TestCase):
             self.assertIn(OFFICIAL_TESTER_FORM, html, relative)
             self.assertIn('target="_blank"', html, relative)
             self.assertIn('rel="noopener noreferrer"', html, relative)
-            self.assertIn("14 consecutive days", html, relative)
+            self.assertIn("14-day closed test", html, relative)
+            self.assertIn("leave the internal test first before opting in", html, relative)
+            self.assertIn('href="https://groups.google.com/g/boredom-slayers-android-testers"', html, relative)
             for placeholder in PLACEHOLDER_TESTER_CTAS:
                 self.assertNotIn(placeholder, html, f"{relative} still has {placeholder}")
         home = (self.site / "index.html").read_text()
@@ -263,8 +266,10 @@ class SiteRegressionTests(unittest.TestCase):
         self.assertNotIn("publicly available on Google Play", chainfall)
         mayhem = (self.site / "arcade/multiply-mayhem/index.html").read_text()
         self.assertIn("no in-app purchases", mayhem)
-        self.assertIn("weapon crate", mayhem)
+        self.assertIn("Optional rewarded ads", mayhem)
         self.assertIn("13 and over", mayhem)
+        self.assertIn("Coming soon to Android", mayhem)
+        self.assertNotIn("available now", mayhem.lower())
         afterbell = (self.site / "afterbell/index.html").read_text()
         self.assertIn("flagship fantasy action RPG", afterbell)
         self.assertNotIn("abandoned", afterbell.lower())

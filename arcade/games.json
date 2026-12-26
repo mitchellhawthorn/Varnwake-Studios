@@ -182,7 +182,7 @@
         "enabled": true,
         "label": "Join Android testing",
         "url": "#android-beta-signup",
-        "note": "Chainfall is in Android closed beta for 18+ adult testers and is not publicly available. Join the Google Group, complete the sign-up form, then use the Play opt-in link. Stay opted in for 14 consecutive days."
+        "note": "Chainfall is in the 14-day closed test for 18+ adult testers and is not publicly available. Join the Google Group, complete the sign-up form, then use the Play opt-in link. If you are currently in the Chainfall internal test, leave the internal test first before opting in."
       },
       "privacy": {
         "url": "chainfall/privacy",
@@ -213,11 +213,11 @@
       "route_override": null,
       "package_id": "com.varnwake.multiplymayhem",
       "order": 2,
-      "release_stage": "preparing-release",
+      "release_stage": "coming-soon",
       "title": "Multiply Mayhem",
       "seo_title": "Multiply Mayhem | Boredom Slayers Arcade by Varnwake Studios",
       "logo": null,
-      "status": "Preparing for release",
+      "status": "Coming soon to Android",
       "featured": false,
       "category": "Army evolution arcade",
       "tags": [
@@ -357,7 +357,7 @@
         "enabled": true,
         "label": "Register for Android testing",
         "url": "#android-beta-signup",
-        "note": "Preparing for commercial release. Not publicly available yet."
+        "note": "Coming soon to Android. Not publicly available yet."
       },
       "privacy": {
         "url": "multiply-mayhem/privacy",

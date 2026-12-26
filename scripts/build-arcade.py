@@ -111,9 +111,12 @@ def normalise_game(game: dict) -> dict:
 
 EMAIL_RE = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
 TESTER_EXPECTATIONS = (
-    "Android closed testing asks you to stay opted in on an Android device through Google Play "
-    "for 14 consecutive days after the opt-in link is emailed. Genuine gameplay feedback is welcome. "
+    "The 14-day closed test asks you to stay opted in on an Android device through Google Play "
+    "after the opt-in link is emailed. Genuine gameplay feedback is welcome. "
     "These titles are not publicly available on the Play Store yet."
+)
+CHAINFALL_INTERNAL_NOTE = (
+    "If you are currently in the Chainfall internal test, leave the internal test first before opting in."
 )
 TESTER_FORM_LABEL = "Open the official Android tester registration form"
 
@@ -214,7 +217,9 @@ def stage_sentence(game: dict) -> str:
         return f"{title} is in Google Play closed testing"
     if stage == "internal-testing":
         return f"{title} is in Google Play internal testing"
-    if stage in {"in-development", "preparing-release", "coming-soon"}:
+    if stage == "coming-soon":
+        return f"{title} is coming soon to Android"
+    if stage in {"in-development", "preparing-release"}:
         return f"{title} is preparing for commercial release"
     return f"{title} is {game.get('status') or stage_label(game)}"
 
@@ -270,7 +275,8 @@ def home_tester_callout(games, config):
       <p class="eyebrow">Android testing</p>
       <h2 id="home-tester-title">Register for Android testing</h2>
       <p>{escape(tester_lead(games))}</p>
-      <p class="tester-expectations">{escape(TESTER_EXPECTATIONS)}</p>
+      <p class="tester-expectations">{escape(TESTER_EXPECTATIONS)} {escape(CHAINFALL_INTERNAL_NOTE)}</p>
+      <p class="tester-expectations">{tester_group_html(config)}</p>
     </div>
     <a class="button"{tester_cta_attrs(target, external)}>{escape(action)} <span aria-hidden="true">↗</span></a>
   </div>
@@ -416,7 +422,7 @@ def config_group_url(config: dict) -> str:
     return (config.get("testerGroupUrl") or config.get("tester_group_url") or "").strip()
 
 
-def tester_group_sentence(config: dict) -> str:
+def tester_group_html(config: dict) -> str:
     group = config_group_email(config)
     url = config_group_url(config)
     if url:
@@ -428,13 +434,16 @@ def tester_group_sentence(config: dict) -> str:
     if url and group:
         return (
             "Approved testers join the private Boredom Slayers Android tester group at "
-            f"{url} ({group})."
+            f'<a href="{escape(url)}">{escape(url)}</a> ({escape(group)}).'
         )
     if url:
-        return f"Approved testers join the private Boredom Slayers Android tester group at {url}."
+        return (
+            "Approved testers join the private Boredom Slayers Android tester group at "
+            f'<a href="{escape(url)}">{escape(url)}</a>.'
+        )
     return (
         "Approved testers are invited through the private Boredom Slayers Android tester group "
-        f"({group})."
+        f"({escape(group)})."
     )
 
 
@@ -467,8 +476,8 @@ def tester_section(config, route, games):
       <p class="bs-beta-lead">{escape(tester_lead(games))}</p>
       <ul class="bs-beta-list">
         {"".join(f"<li><strong>{escape(game['title'])}:</strong> {escape(stage_sentence(game))}.</li>" for game in games)}
-        <li><strong>What testing involves:</strong> {escape(TESTER_EXPECTATIONS)}</li>
-        <li><strong>Private by design:</strong> Tester email addresses are never published on this website. {escape(tester_group_sentence(config))}</li>
+        <li><strong>What testing involves:</strong> {escape(TESTER_EXPECTATIONS)} {escape(CHAINFALL_INTERNAL_NOTE)}</li>
+        <li><strong>Private by design:</strong> Tester email addresses are never published on this website. {tester_group_html(config)}</li>
       </ul>
     </div>
     <div class="bs-beta-card" role="region" aria-label="Android tester registration">
@@ -494,7 +503,8 @@ def press_tester_callout(config, games):
       <p class="eyebrow">Android testing</p>
       <h2 id="press-tester-title">Register for Android testing</h2>
       <p>{escape(tester_lead(games))}</p>
-      <p class="tester-expectations">{escape(TESTER_EXPECTATIONS)}</p>
+      <p class="tester-expectations">{escape(TESTER_EXPECTATIONS)} {escape(CHAINFALL_INTERNAL_NOTE)}</p>
+      <p class="tester-expectations">{tester_group_html(config)}</p>
     </div>
     <a class="button"{tester_cta_attrs(target, external)}>{escape(action)} <span aria-hidden="true">↗</span></a>
   </div>
@@ -695,7 +705,8 @@ def platform_links(game, route, config):
                 f'Open Play opt-in <span aria-hidden="true">↗</span></a>'
             )
         note = optin.get("note") or stage_sentence(game) + "."
-        links.append(f'<p class="tester-note">{escape(note)} {escape(TESTER_EXPECTATIONS)}</p>')
+        extra = f" {CHAINFALL_INTERNAL_NOTE}" if game.get("id") == "chainfall" else ""
+        links.append(f'<p class="tester-note">{escape(note)} {escape(TESTER_EXPECTATIONS)}{escape(extra)}</p>')
     return f'<div class="hero-actions">{"".join(links)}</div>' if links else ""
 
 
