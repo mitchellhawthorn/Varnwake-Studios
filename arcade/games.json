@@ -8,11 +8,11 @@
       "route_override": "chainfall/",
       "package_id": "com.varnwake.chainfall",
       "order": 1,
-      "release_stage": "internal-testing",
+      "release_stage": "closed-testing",
       "title": "Chainfall",
       "seo_title": "Chainfall: Ricochet Arcade | Boredom Slayers by Varnwake Studios",
       "logo": null,
-      "status": "Internal testing (Android)",
+      "status": "Android Closed Beta (Open for 18+ Adult Testers)",
       "featured": true,
       "category": "Twin-stick ricochet roguelite",
       "tags": [
@@ -82,7 +82,7 @@
         ],
         "width": 1440,
         "height": 960,
-        "alt": "A Chainfall starfighter weaves through an enemy fleet in a dark cosmic arena",
+        "alt": "A Chainfall starfighter faces the Frost Monarch over a dark planet",
         "credit": "In-game capture",
         "focal_point": "center center"
       },
@@ -100,7 +100,7 @@
         ],
         "width": 960,
         "height": 640,
-        "alt": "Chainfall twin-stick starfighter combat with Deflect controls visible",
+        "alt": "Chainfall twin-stick combat against the Celestial Machine with Deflect controls visible",
         "credit": "In-game capture",
         "focal_point": "center center"
       },
@@ -116,7 +116,7 @@
           ],
           "width": 1080,
           "height": 1920,
-          "alt": "Prism Warden encounter with twin-stick controls and Deflect ready"
+          "alt": "Celestial Machine encounter with twin-stick controls and Deflect ready"
         },
         {
           "src": "assets/chainfall/shot-02-perfect-defence.webp",
@@ -128,7 +128,7 @@
           ],
           "width": 1080,
           "height": 1920,
-          "alt": "Perfect Defence counter against the Prism Warden"
+          "alt": "Endless survival run against a clustered enemy fleet"
         },
         {
           "src": "assets/chainfall/shot-03-endless-fleet.webp",
@@ -140,7 +140,7 @@
           ],
           "width": 1080,
           "height": 1920,
-          "alt": "Endless survival run against a clustered enemy fleet"
+          "alt": "Frost Monarch encounter with twin-stick controls and Deflect ready"
         },
         {
           "src": "assets/chainfall/shot-04-command.webp",
@@ -182,7 +182,7 @@
         "enabled": true,
         "label": "Join Android testing",
         "url": "#android-beta-signup",
-        "note": "Google Play internal testing is live. Chainfall is not publicly available yet."
+        "note": "Chainfall is in Android closed beta for 18+ adult testers and is not publicly available. Join the Google Group, complete the sign-up form, then use the Play opt-in link. Stay opted in for 14 consecutive days."
       },
       "privacy": {
         "url": "chainfall/privacy",
@@ -204,7 +204,7 @@
         "Space Shooter"
       ],
       "keywords": "Chainfall, ricochet arcade, twin-stick starfighter roguelite, Boredom Slayers, Varnwake Studios",
-      "play_optin_url": ""
+      "play_optin_url": "https://play.google.com/apps/testing/com.varnwake.chainfall"
     },
     {
       "schema_version": "2.0",
@@ -234,7 +234,7 @@
       "description_heading": "Build a ridiculous army",
       "description": [
         "Drag to steer through multiplication gates, crack supply crates for fresh firepower, and swipe up to leap over barriers. Your fighters run and shoot automatically while you pick the path.",
-        "Move through five eras of warfare, unlock 20 weapons and 12 creature forms, then break six regional guardians and fill out MAYHEMDEX. Runs are short, offline, and built for waiting rooms, lunch breaks and visits to the in-laws."
+        "Move through five eras of warfare, unlock 20 weapons and 12 creature forms, then break six regional guardians and fill out MAYHEMDEX. The game has no in-app purchases. Optional rewarded ads can revive part of your army or open a weapon crate. Multiply Mayhem is for players 13 and over. Runs are short and built for waiting rooms, lunch breaks and visits to the in-laws."
       ],
       "highlights_heading": "Key features",
       "development_targets": [

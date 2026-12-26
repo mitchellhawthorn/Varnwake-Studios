@@ -218,7 +218,13 @@ class SiteRegressionTests(unittest.TestCase):
         games = self.load_games()["games"]
         for game in games:
             self.assertIn("play_optin_url", game)
-            self.assertEqual(game.get("play_optin_url"), "")
+            if game["id"] == "chainfall":
+                self.assertEqual(
+                    game.get("play_optin_url"),
+                    "https://play.google.com/apps/testing/com.varnwake.chainfall",
+                )
+            else:
+                self.assertEqual(game.get("play_optin_url"), "")
         for relative in TESTER_PAGES:
             html = (self.site / relative).read_text()
             self.assertIn(OFFICIAL_TESTER_FORM, html, relative)
@@ -229,6 +235,43 @@ class SiteRegressionTests(unittest.TestCase):
                 self.assertNotIn(placeholder, html, f"{relative} still has {placeholder}")
         home = (self.site / "index.html").read_text()
         self.assertIn(OFFICIAL_TESTER_GROUP, home)
+
+    def test_live_compliance_and_closed_beta_facts(self):
+        result = run_build(self.site)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for relative in (
+            "chainfall/privacy.html",
+            "shred-everything/privacy.html",
+            "dig-to-hell/privacy.html",
+            "multiply-mayhem/privacy.html",
+        ):
+            self.assertEqual(
+                (self.site / relative).read_bytes(),
+                (ROOT / relative).read_bytes(),
+                relative,
+            )
+        mayhem_privacy = (self.site / "multiply-mayhem/privacy.html").read_text()
+        self.assertIn("weapon crate", mayhem_privacy)
+        self.assertIn("13 and over", mayhem_privacy)
+        self.assertIn("no purchases", mayhem_privacy)
+        chainfall = (self.site / "chainfall/index.html").read_text()
+        home = (self.site / "index.html").read_text()
+        self.assertIn("Android Closed Beta (Open for 18+ Adult Testers)", chainfall)
+        self.assertIn("https://play.google.com/apps/testing/com.varnwake.chainfall", chainfall)
+        self.assertIn("https://groups.google.com/g/boredom-slayers-android-testers", home)
+        self.assertIn(OFFICIAL_TESTER_FORM, chainfall)
+        self.assertNotIn("publicly available on Google Play", chainfall)
+        mayhem = (self.site / "arcade/multiply-mayhem/index.html").read_text()
+        self.assertIn("no in-app purchases", mayhem)
+        self.assertIn("weapon crate", mayhem)
+        self.assertIn("13 and over", mayhem)
+        afterbell = (self.site / "afterbell/index.html").read_text()
+        self.assertIn("flagship fantasy action RPG", afterbell)
+        self.assertNotIn("abandoned", afterbell.lower())
+        self.assertNotIn("cancelled", afterbell.lower())
+        self.assertTrue((self.site / "assets/chainfall/feature.webp").exists())
+        self.assertTrue((self.site / "assets/multiply-mayhem/icon.webp").exists())
+        self.assertTrue((self.site / "assets/shred-everything/icon.webp").exists())
 
 
 if __name__ == "__main__":

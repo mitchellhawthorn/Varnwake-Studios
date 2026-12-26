@@ -208,6 +208,9 @@ def stage_sentence(game: dict) -> str:
     if stage == "available":
         return f"{title} is publicly available"
     if stage == "closed-testing":
+        status = game.get("status") or ""
+        if "18+" in status:
+            return f"{title} is in Android closed beta, open for 18+ adult testers"
         return f"{title} is in Google Play closed testing"
     if stage == "internal-testing":
         return f"{title} is in Google Play internal testing"
@@ -364,20 +367,25 @@ def page(route, title, description, social_image, body, home, extra_head="", bod
     return "".join(line.rstrip() + "\n" for line in document.splitlines())
 
 
+def play_optin_href(game) -> str:
+    play = ((game or {}).get("play_optin_url") or "").strip()
+    if not play:
+        return ""
+    parsed = urlsplit(play)
+    if parsed.scheme == "https" and parsed.hostname:
+        return play
+    raise ValueError(f'{(game or {}).get("id", "game")}: play_optin_url must be empty or an HTTPS URL')
+
+
 def tester_href(config, game=None):
     if game:
-        play = (game.get("play_optin_url") or "").strip()
-        if play:
-            parsed = urlsplit(play)
-            if parsed.scheme == "https" and parsed.hostname:
-                return play, True
-            raise ValueError(f'{game.get("id", "game")}: play_optin_url must be empty or an HTTPS URL')
         game_form = ((game.get("tester_optin") or {}).get("form_url") or "").strip()
         if game_form:
             parsed = urlsplit(game_form)
             if parsed.scheme == "https" and parsed.hostname:
                 return game_form, True
             raise ValueError(f'{game.get("id", "game")}: tester form URL must be empty or an HTTPS URL')
+        play_optin_href(game)
     url = config_form_url(config)
     if url:
         parsed = urlsplit(url)
@@ -397,12 +405,33 @@ def validate_tester_config(config: dict) -> None:
     group = config_group_email(config)
     if group and not EMAIL_RE.fullmatch(group):
         raise ValueError("testerGroupEmail must be empty or a valid email address")
+    url = config_group_url(config)
+    if url:
+        parsed = urlsplit(url)
+        if parsed.scheme != "https" or not parsed.hostname:
+            raise ValueError("testerGroupUrl must be empty or an HTTPS URL")
+
+
+def config_group_url(config: dict) -> str:
+    return (config.get("testerGroupUrl") or config.get("tester_group_url") or "").strip()
 
 
 def tester_group_sentence(config: dict) -> str:
     group = config_group_email(config)
-    if not group:
+    url = config_group_url(config)
+    if url:
+        parsed = urlsplit(url)
+        if parsed.scheme != "https" or not parsed.hostname:
+            raise ValueError("testerGroupUrl must be empty or an HTTPS URL")
+    if not group and not url:
         return "Approved testers are invited through the private Boredom Slayers Android tester group."
+    if url and group:
+        return (
+            "Approved testers join the private Boredom Slayers Android tester group at "
+            f"{url} ({group})."
+        )
+    if url:
+        return f"Approved testers join the private Boredom Slayers Android tester group at {url}."
     return (
         "Approved testers are invited through the private Boredom Slayers Android tester group "
         f"({group})."
@@ -448,6 +477,7 @@ def tester_section(config, route, games):
       <p class="bs-beta-note">{escape(fallback)} {escape(TESTER_EXPECTATIONS)} This page does not collect or display tester emails.</p>
       <div class="bs-beta-games" aria-label="Games included in Android testing">{chips}</div>
       <a class="button bs-beta-cta"{tester_cta_attrs(href, external)}>{escape(action)} <span aria-hidden="true">↗</span></a>
+      {play_optin_links(games)}
       <p class="bs-beta-privacy">Used strictly for Google Play testing invites and optional feedback. {privacy_html} · <a href="{escape(support)}">Questions? Contact support</a></p>
     </div>
   </div>
@@ -657,9 +687,28 @@ def platform_links(game, route, config):
         links.append(
             f'<a class="button"{tester_cta_attrs(href, external)}>{escape(optin.get("label", "Join Android testing"))} <span aria-hidden="true">{arrow}</span></a>'
         )
+        play = play_optin_href(game)
+        if play:
+            links.append(
+                f'<a class="button" href="{escape(play)}" target="_blank" rel="noopener noreferrer" '
+                f'aria-label="Open the official {escape(game["title"])} Google Play closed-testing opt-in (opens in a new tab)">'
+                f'Open Play opt-in <span aria-hidden="true">↗</span></a>'
+            )
         note = optin.get("note") or stage_sentence(game) + "."
         links.append(f'<p class="tester-note">{escape(note)} {escape(TESTER_EXPECTATIONS)}</p>')
     return f'<div class="hero-actions">{"".join(links)}</div>' if links else ""
+
+
+def play_optin_links(games) -> str:
+    items = []
+    for game in games:
+        play = play_optin_href(game)
+        if play:
+            items.append(
+                f'<a class="text-link" href="{escape(play)}" target="_blank" rel="noopener noreferrer">'
+                f'{escape(game["title"])} Google Play opt-in <span aria-hidden="true">↗</span></a>'
+            )
+    return f'<p class="bs-beta-privacy">{" · ".join(items)}</p>' if items else ""
 
 
 def related_strip(game, games, route):
