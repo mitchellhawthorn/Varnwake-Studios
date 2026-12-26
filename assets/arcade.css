@@ -92,6 +92,7 @@
 .home-tester-inner { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; justify-content: space-between; padding-block: 1.4rem; }
 .home-tester-inner h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); }
 .home-tester-inner p { max-width: 52ch; margin: .45rem 0 0; }
+.tester-expectations { color: var(--muted); }
 .arcade-announcements { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; gap: .35rem; }
 .arcade-announcements li { color: var(--muted); }
 .arcade-empty { margin-top: 1.5rem; }

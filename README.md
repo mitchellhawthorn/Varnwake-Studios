@@ -70,11 +70,12 @@ files such as `privacy.html` or `legal/terms.html`. Keep `/chainfall/privacy`,
 `app-ads.txt`, `robots.txt`, `CNAME` and existing compliance sitemap entries
 unchanged.
 
-Set `testerFormUrl` in `arcade/site-config.json` to an HTTPS Google Form
-or Google Groups URL when one is approved. Leave it empty to fall back to
-the studio support email. Optional per-game `play_optin_url` values can
-point at Play Console opt-in links. Tester addresses are never published
-on the site.
+Set `testerFormUrl` in `arcade/site-config.json` to the official HTTPS
+Google Form. Leave it empty to fall back to the studio support email.
+Set `testerGroupEmail` to the private Android tester Google Group.
+Optional per-game `play_optin_url` values can point at Play Console
+opt-in links when those are delivered. Tester addresses are never
+published on the site.
 
 Run `python3 -m unittest tests.test_site_regression` to check deterministic
 builds, empty catalogues, unsafe routes, privacy preservation and status

@@ -109,8 +109,30 @@ def normalise_game(game: dict) -> dict:
     return item
 
 
+EMAIL_RE = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
+TESTER_EXPECTATIONS = (
+    "Android closed testing asks you to stay opted in on an Android device through Google Play "
+    "for 14 consecutive days after the opt-in link is emailed. Genuine gameplay feedback is welcome. "
+    "These titles are not publicly available on the Play Store yet."
+)
+TESTER_FORM_LABEL = "Open the official Android tester registration form"
+
+
 def config_form_url(config: dict) -> str:
     return (config.get("testerFormUrl") or config.get("tester_optin_url") or "").strip()
+
+
+def config_group_email(config: dict) -> str:
+    return (config.get("testerGroupEmail") or config.get("tester_group_email") or "").strip()
+
+
+def tester_cta_attrs(href: str, external: bool) -> str:
+    if external:
+        return (
+            f' href="{escape(href)}" target="_blank" rel="noopener noreferrer"'
+            f' aria-label="{escape(TESTER_FORM_LABEL)} (opens in a new tab)"'
+        )
+    return f' href="{escape(href)}" aria-label="Register for Android testing"'
 
 
 def normalise_route(value: str) -> str:
@@ -238,7 +260,6 @@ def game_card(game, prefix, featured=False):
 def home_tester_callout(games, config):
     href, external = tester_href(config)
     target = href if external else "#android-beta-signup"
-    rel = ' target="_blank" rel="noopener noreferrer"' if external else ""
     action = "Open the tester form" if external else "Register for Android testing"
     return f'''<section class="home-tester-callout" aria-labelledby="home-tester-title">
   <div class="shell home-tester-inner">
@@ -246,8 +267,9 @@ def home_tester_callout(games, config):
       <p class="eyebrow">Android testing</p>
       <h2 id="home-tester-title">Register for Android testing</h2>
       <p>{escape(tester_lead(games))}</p>
+      <p class="tester-expectations">{escape(TESTER_EXPECTATIONS)}</p>
     </div>
-    <a class="button" href="{escape(target)}"{rel}>{escape(action)} <span aria-hidden="true">↗</span></a>
+    <a class="button"{tester_cta_attrs(target, external)}>{escape(action)} <span aria-hidden="true">↗</span></a>
   </div>
 </section>'''
 
@@ -366,9 +388,29 @@ def tester_href(config, game=None):
     return f"mailto:{email}?subject=Android%20tester%20registration", False
 
 
+def validate_tester_config(config: dict) -> None:
+    url = config_form_url(config)
+    if url:
+        parsed = urlsplit(url)
+        if parsed.scheme != "https" or not parsed.hostname:
+            raise ValueError("testerFormUrl must be empty or an HTTPS URL")
+    group = config_group_email(config)
+    if group and not EMAIL_RE.fullmatch(group):
+        raise ValueError("testerGroupEmail must be empty or a valid email address")
+
+
+def tester_group_sentence(config: dict) -> str:
+    group = config_group_email(config)
+    if not group:
+        return "Approved testers are invited through the private Boredom Slayers Android tester group."
+    return (
+        "Approved testers are invited through the private Boredom Slayers Android tester group "
+        f"({group})."
+    )
+
+
 def tester_section(config, route, games):
     href, external = tester_href(config)
-    rel = ' target="_blank" rel="noopener noreferrer"' if external else ""
     support = href_from(route, "support/")
     chips = "".join(
         f'<span>{escape(game["title"])} <em>({escape(game.get("status") or stage_label(game))})</em></span>'
@@ -384,7 +426,7 @@ def tester_section(config, route, games):
     privacy_html = " · ".join(privacy_links) if privacy_links else f'<a href="{escape(href_from(route, "legal/"))}">Legal</a>'
     action = "Open the tester form" if external else "Email the studio to register"
     fallback = (
-        "Use the approved tester form to register."
+        "Register with the official Google Form. Use the Google Play address on your Android device."
         if external
         else "The approved Google Form URL is not published yet. Email the studio with the Google Play address on your Android device."
     )
@@ -396,17 +438,35 @@ def tester_section(config, route, games):
       <p class="bs-beta-lead">{escape(tester_lead(games))}</p>
       <ul class="bs-beta-list">
         {"".join(f"<li><strong>{escape(game['title'])}:</strong> {escape(stage_sentence(game))}.</li>" for game in games)}
-        <li><strong>Private by design:</strong> Tester email addresses are never published on this website.</li>
+        <li><strong>What testing involves:</strong> {escape(TESTER_EXPECTATIONS)}</li>
+        <li><strong>Private by design:</strong> Tester email addresses are never published on this website. {escape(tester_group_sentence(config))}</li>
       </ul>
     </div>
     <div class="bs-beta-card" role="region" aria-label="Android tester registration">
       <p class="bs-beta-badge">Android · Google Play testing</p>
       <h3>Join the Boredom Slayers tester crew</h3>
-      <p class="bs-beta-note">{escape(fallback)} This page does not collect or display tester emails.</p>
+      <p class="bs-beta-note">{escape(fallback)} {escape(TESTER_EXPECTATIONS)} This page does not collect or display tester emails.</p>
       <div class="bs-beta-games" aria-label="Games included in Android testing">{chips}</div>
-      <a class="button bs-beta-cta" href="{escape(href)}"{rel}>{escape(action)} <span aria-hidden="true">↗</span></a>
+      <a class="button bs-beta-cta"{tester_cta_attrs(href, external)}>{escape(action)} <span aria-hidden="true">↗</span></a>
       <p class="bs-beta-privacy">Used strictly for Google Play testing invites and optional feedback. {privacy_html} · <a href="{escape(support)}">Questions? Contact support</a></p>
     </div>
+  </div>
+</section>'''
+
+
+def press_tester_callout(config, games):
+    href, external = tester_href(config)
+    action = "Open the tester form" if external else "Register for Android testing"
+    target = href if external else "../#android-beta-signup"
+    return f'''<section class="home-tester-callout" aria-labelledby="press-tester-title">
+  <div class="shell home-tester-inner">
+    <div>
+      <p class="eyebrow">Android testing</p>
+      <h2 id="press-tester-title">Register for Android testing</h2>
+      <p>{escape(tester_lead(games))}</p>
+      <p class="tester-expectations">{escape(TESTER_EXPECTATIONS)}</p>
+    </div>
+    <a class="button"{tester_cta_attrs(target, external)}>{escape(action)} <span aria-hidden="true">↗</span></a>
   </div>
 </section>'''
 
@@ -593,12 +653,12 @@ def platform_links(game, route, config):
         href, external = tester_href(config, game)
         if not external:
             href = "#android-beta-signup"
-        rel = ' target="_blank" rel="noopener noreferrer"' if external else ""
+        arrow = "↗" if external else "↓"
         links.append(
-            f'<a class="button" href="{escape(href)}"{rel}>{escape(optin.get("label", "Join Android testing"))} <span aria-hidden="true">↓</span></a>'
+            f'<a class="button"{tester_cta_attrs(href, external)}>{escape(optin.get("label", "Join Android testing"))} <span aria-hidden="true">{arrow}</span></a>'
         )
         note = optin.get("note") or stage_sentence(game) + "."
-        links.append(f'<p class="tester-note">{escape(note)}</p>')
+        links.append(f'<p class="tester-note">{escape(note)} {escape(TESTER_EXPECTATIONS)}</p>')
     return f'<div class="hero-actions">{"".join(links)}</div>' if links else ""
 
 
@@ -845,6 +905,7 @@ def replace_marker(home: str, start: str, end: str, content: str) -> str:
 def render(site: Site, games, config, home):
     games = sorted(games, key=lambda game: (game.get("order", 999), game["slug"]))
     validate(games)
+    validate_tester_config(config)
     featured = featured_game(games)
     home = replace_marker(home, "<!-- arcade:tester:start -->", "<!-- arcade:tester:end -->", home_tester_callout(games, config))
     home = replace_marker(home, "<!-- arcade:showcase:start -->", "<!-- arcade:showcase:end -->", home_showcase(games, featured))
@@ -903,6 +964,16 @@ def main(argv=None):
     for path, content in pages.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content)
+    press_path = site.root / "press/index.html"
+    if press_path.exists():
+        press = press_path.read_text()
+        press = replace_marker(
+            press,
+            "<!-- arcade:press-tester:start -->",
+            "<!-- arcade:press-tester:end -->",
+            press_tester_callout(config, games),
+        )
+        press_path.write_text(press)
     write_sitemap(site, games, config.get("generated_on", "2026-12-26"))
     removed = prune_stale(site, current_files)
     if removed:

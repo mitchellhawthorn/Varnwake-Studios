@@ -13,6 +13,24 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 GENERATOR = ROOT / "scripts/build-arcade.py"
 FORBIDDEN_AFTERBELL = "Prestigious flagship fantasy action RPG"
+OFFICIAL_TESTER_FORM = (
+    "https://docs.google.com/forms/d/e/1FAIpQLSdCuX5FF9PGOnP4brZdKUFKvss7uSXavwnsLIVbZmPCuW8E_w/viewform"
+)
+OFFICIAL_TESTER_GROUP = "boredom-slayers-android-testers@googlegroups.com"
+PLACEHOLDER_TESTER_CTAS = (
+    "Email the studio to register",
+    "The approved Google Form URL is not published yet",
+    "mailto:varnwakestudios@gmail.com?subject=Android%20tester%20registration",
+)
+TESTER_PAGES = (
+    "index.html",
+    "arcade/index.html",
+    "press/index.html",
+    "chainfall/index.html",
+    "arcade/multiply-mayhem/index.html",
+    "arcade/shred-everything/index.html",
+    "arcade/dig-to-hell/index.html",
+)
 
 
 def copy_site(destination: Path) -> None:
@@ -190,6 +208,27 @@ class SiteRegressionTests(unittest.TestCase):
         self.assertIn('preload="metadata"', mayhem)
         self.assertIn("Gameplay summary", mayhem)
         self.assertIn("<video", mayhem)
+
+    def test_official_tester_form_replaces_placeholder_ctas(self):
+        result = run_build(self.site)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        config = json.loads((self.site / "arcade/site-config.json").read_text())
+        self.assertEqual(config.get("testerFormUrl"), OFFICIAL_TESTER_FORM)
+        self.assertEqual(config.get("testerGroupEmail"), OFFICIAL_TESTER_GROUP)
+        games = self.load_games()["games"]
+        for game in games:
+            self.assertIn("play_optin_url", game)
+            self.assertEqual(game.get("play_optin_url"), "")
+        for relative in TESTER_PAGES:
+            html = (self.site / relative).read_text()
+            self.assertIn(OFFICIAL_TESTER_FORM, html, relative)
+            self.assertIn('target="_blank"', html, relative)
+            self.assertIn('rel="noopener noreferrer"', html, relative)
+            self.assertIn("14 consecutive days", html, relative)
+            for placeholder in PLACEHOLDER_TESTER_CTAS:
+                self.assertNotIn(placeholder, html, f"{relative} still has {placeholder}")
+        home = (self.site / "index.html").read_text()
+        self.assertIn(OFFICIAL_TESTER_GROUP, home)
 
 
 if __name__ == "__main__":
