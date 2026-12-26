@@ -61,16 +61,24 @@ The 404 links and styles use host-root paths for the custom domain.
 
 ## Boredom Slayers catalogue
 
-Edit `arcade/catalogue.json` and `arcade/site-config.json`, then run
+Edit `arcade/games.json` and `arcade/site-config.json`, then run
 `python3 scripts/build-arcade.py` from the repository root. Commit the
 catalogue, generated HTML and sitemap. Use `--check` to validate without
-writing, and `--prune` to remove orphaned `arcade/<slug>/` routes after a
-rename. Keep `/chainfall/privacy`, `app-ads.txt`, `robots.txt`, `CNAME` and
-existing compliance sitemap entries unchanged.
+writing. Stale generator-managed pages are pruned from
+`arcade/generated-manifest.json` and never include manually maintained
+files such as `privacy.html` or `legal/terms.html`. Keep `/chainfall/privacy`,
+`app-ads.txt`, `robots.txt`, `CNAME` and existing compliance sitemap entries
+unchanged.
 
-Set `tester_optin_url` in `arcade/site-config.json` to an HTTPS Google Form
+Set `testerFormUrl` in `arcade/site-config.json` to an HTTPS Google Form
 or Google Groups URL when one is approved. Leave it empty to fall back to
-the studio support email. Tester addresses are never published on the site.
+the studio support email. Optional per-game `play_optin_url` values can
+point at Play Console opt-in links. Tester addresses are never published
+on the site.
+
+Run `python3 -m unittest tests.test_site_regression` to check deterministic
+builds, empty catalogues, unsafe routes, privacy preservation and status
+transitions.
 
 Export web media from verified Launchpad captures with
 `python3 scripts/export-web-media.py` when source files are available.

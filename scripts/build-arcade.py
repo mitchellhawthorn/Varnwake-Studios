@@ -12,18 +12,49 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://varnwake.com/"
-HOME = ROOT / "index.html"
-CATALOGUE = ROOT / "arcade/catalogue.json"
-CONFIG = ROOT / "arcade/site-config.json"
-SITEMAP = ROOT / "sitemap.xml"
 SLUG_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+FILTER_ID_RE = re.compile(r"[^a-z0-9-]+")
 STAGE_LABELS = {
     "internal-testing": "Internal testing",
+    "closed-testing": "Closed testing",
+    "in-development": "In development",
     "preparing-release": "Preparing for release",
     "coming-soon": "Coming soon",
     "available": "Available",
 }
-
+GENERIC_TAGS = {"arcade", "offline", "android-testing", "humour", "satisfying", "runner", "roguelite", "ricochet", "progression", "risk-reward"}
+PROTECTED_ROUTES = {
+    "",
+    "/",
+    "about",
+    "about/",
+    "support",
+    "support/",
+    "legal",
+    "legal/",
+    "afterbell",
+    "afterbell/",
+    "press",
+    "press/",
+    "assets",
+    "assets/",
+    "legal/terms",
+    "legal/terms/",
+    "app-ads.txt",
+    "robots.txt",
+    "CNAME",
+    "sitemap.xml",
+    "index.html",
+    "404.html",
+}
+MANUAL_FILENAMES = {
+    "privacy.html",
+    "terms.html",
+    "app-ads.txt",
+    "robots.txt",
+    "CNAME",
+    "sitemap.xml",
+}
 PILLARS = (
     ("Effortlessly simple", "Pick it up in seconds and get straight to the good part."),
     ("Visually captivating", "Distinctive worlds, satisfying animation and effects worth watching."),
@@ -31,14 +62,70 @@ PILLARS = (
 )
 
 
+class Site:
+    def __init__(self, root: Path):
+        self.root = root
+        self.home = root / "index.html"
+        self.games_json = root / "arcade/games.json"
+        self.catalogue_json = root / "arcade/catalogue.json"
+        self.config = root / "arcade/site-config.json"
+        self.sitemap = root / "sitemap.xml"
+        self.manifest = root / "arcade/generated-manifest.json"
+
+
 def load_json(path: Path):
     return json.loads(path.read_text())
+
+
+def default_catalogue_path(site: Site) -> Path:
+    return site.games_json if site.games_json.exists() else site.catalogue_json
+
+
+def load_games(path: Path) -> list[dict]:
+    data = load_json(path)
+    if isinstance(data, dict):
+        games = data.get("games", [])
+    else:
+        games = data
+    if not isinstance(games, list):
+        raise ValueError("Catalogue must be a list of games or an object with a games list")
+    return [normalise_game(game) for game in games]
+
+
+def first_value(game: dict, *keys, default=None):
+    for key in keys:
+        if key in game and game[key] not in (None, ""):
+            return game[key]
+    return default
+
+
+def normalise_game(game: dict) -> dict:
+    item = dict(game)
+    override = first_value(item, "route_override", "routeOverride")
+    item["route_override"] = override
+    item["privacy"] = item.get("privacy") or {}
+    item["tester_optin"] = item.get("tester_optin") or item.get("testerOptin") or {}
+    item["play_optin_url"] = first_value(item, "play_optin_url", "playOptInUrl", default="") or ""
+    return item
+
+
+def config_form_url(config: dict) -> str:
+    return (config.get("testerFormUrl") or config.get("tester_optin_url") or "").strip()
+
+
+def normalise_route(value: str) -> str:
+    route = (value or "").strip()
+    if route.startswith("/"):
+        route = route[1:]
+    if route and not route.endswith("/") and "." not in Path(route).name:
+        route += "/"
+    return route
 
 
 def game_route(game: dict) -> str:
     override = game.get("route_override")
     if override:
-        return override if override.endswith("/") else f"{override}/"
+        return normalise_route(str(override))
     return f'arcade/{game["slug"]}/'
 
 
@@ -88,6 +175,49 @@ def arcade_intro():
     )
 
 
+def stage_label(game: dict) -> str:
+    stage = game.get("release_stage") or ""
+    return STAGE_LABELS.get(stage, game.get("status") or stage or "In development")
+
+
+def stage_sentence(game: dict) -> str:
+    title = game["title"]
+    stage = game.get("release_stage")
+    if stage == "available":
+        return f"{title} is publicly available"
+    if stage == "closed-testing":
+        return f"{title} is in Google Play closed testing"
+    if stage == "internal-testing":
+        return f"{title} is in Google Play internal testing"
+    if stage in {"in-development", "preparing-release", "coming-soon"}:
+        return f"{title} is preparing for commercial release"
+    return f"{title} is {game.get('status') or stage_label(game)}"
+
+
+def announcement_list(games: list[dict]) -> str:
+    if not games:
+        return "<p>No arcade titles are listed yet.</p>"
+    items = "".join(
+        f"<li><strong>{escape(game['title'])}</strong> · {escape(game.get('status') or stage_label(game))}</li>"
+        for game in games
+    )
+    return f'<ul class="arcade-announcements">{items}</ul>'
+
+
+def tester_lead(games: list[dict]) -> str:
+    if not games:
+        return "Android tester registration will open when arcade titles are listed. Tester email addresses are never published on this website."
+    sentences = ". ".join(stage_sentence(game) for game in games) + "."
+    unpublished = [game for game in games if game.get("release_stage") != "available"]
+    suffix = " None of these titles is publicly available yet." if unpublished and len(unpublished) == len(games) else ""
+    return (
+        "We're recruiting Android players to test Boredom Slayers games. "
+        + sentences
+        + suffix
+        + " Tester email addresses are never published on this website."
+    )
+
+
 def game_card(game, prefix, featured=False):
     route = prefix + game_route(game)
     tags = " ".join(game.get("tags", []))
@@ -96,7 +226,7 @@ def game_card(game, prefix, featured=False):
     return f'''<article class="game-card arcade-card{featured_class}" data-tags="{escape(tags)}" data-stage="{escape(stage)}" data-category="{escape(game.get("category", ""))}">
   {art(game["thumbnail"], prefix, "(min-width: 64rem) 30vw, 94vw")}
   <div class="card-copy">
-    <p class="eyebrow status">{escape(game["status"])} · {escape(game["category"])}</p>
+    <p class="eyebrow status">{escape(game.get("status") or stage_label(game))} · {escape(game["category"])}</p>
     <h3><a href="{escape(route)}">{escape(game["title"])}</a></h3>
     <p class="tagline">{escape(game["tagline"])}</p>
     <p>{escape(game["short_description"])}</p>
@@ -105,8 +235,30 @@ def game_card(game, prefix, featured=False):
 </article>'''
 
 
+def home_tester_callout(games, config):
+    href, external = tester_href(config)
+    target = href if external else "#android-beta-signup"
+    rel = ' target="_blank" rel="noopener noreferrer"' if external else ""
+    action = "Open the tester form" if external else "Register for Android testing"
+    return f'''<section class="home-tester-callout" aria-labelledby="home-tester-title">
+  <div class="shell home-tester-inner">
+    <div>
+      <p class="eyebrow">Android testing</p>
+      <h2 id="home-tester-title">Register for Android testing</h2>
+      <p>{escape(tester_lead(games))}</p>
+    </div>
+    <a class="button" href="{escape(target)}"{rel}>{escape(action)} <span aria-hidden="true">↗</span></a>
+  </div>
+</section>'''
+
+
 def home_showcase(games, featured):
-    cards = "".join(game_card(game, "", featured=game["id"] == featured["id"]) for game in games)
+    if not games:
+        cards = '<p class="arcade-empty">The Boredom Slayers catalogue is being prepared. Check back for playable arcade titles.</p>'
+    else:
+        cards = '<div class="arcade-grid">' + "".join(
+            game_card(game, "", featured=bool(featured) and game["id"] == featured["id"]) for game in games
+        ) + "</div>"
     return f'''<section class="arcade-home" aria-labelledby="arcade-home-title">
   <div class="shell section">
     <div class="arcade-intro">
@@ -115,11 +267,12 @@ def home_showcase(games, featured):
         <h2 id="arcade-home-title">Boredom Slayers</h2>
         <p class="arcade-tagline">Kill boredom. Not time.</p>
         {arcade_intro()}
+        {announcement_list(games)}
         <a class="button" href="arcade/">Explore the Arcade <span aria-hidden="true">↗</span></a>
       </div>
       {pillars()}
     </div>
-    <div class="arcade-grid">{cards}</div>
+    {cards}
   </div>
 </section>'''
 
@@ -189,62 +342,100 @@ def page(route, title, description, social_image, body, home, extra_head="", bod
     return "".join(line.rstrip() + "\n" for line in document.splitlines())
 
 
-def tester_href(config, route):
-    url = (config.get("tester_optin_url") or "").strip()
+def tester_href(config, game=None):
+    if game:
+        play = (game.get("play_optin_url") or "").strip()
+        if play:
+            parsed = urlsplit(play)
+            if parsed.scheme == "https" and parsed.hostname:
+                return play, True
+            raise ValueError(f'{game.get("id", "game")}: play_optin_url must be empty or an HTTPS URL')
+        game_form = ((game.get("tester_optin") or {}).get("form_url") or "").strip()
+        if game_form:
+            parsed = urlsplit(game_form)
+            if parsed.scheme == "https" and parsed.hostname:
+                return game_form, True
+            raise ValueError(f'{game.get("id", "game")}: tester form URL must be empty or an HTTPS URL')
+    url = config_form_url(config)
     if url:
         parsed = urlsplit(url)
         if parsed.scheme == "https" and parsed.hostname:
             return url, True
-        raise ValueError("tester_optin_url must be empty or an HTTPS URL")
+        raise ValueError("testerFormUrl must be empty or an HTTPS URL")
     email = config.get("tester_contact_email") or "varnwakestudios@gmail.com"
     return f"mailto:{email}?subject=Android%20tester%20registration", False
 
 
 def tester_section(config, route, games):
-    href, external = tester_href(config, route)
+    href, external = tester_href(config)
     rel = ' target="_blank" rel="noopener noreferrer"' if external else ""
-    privacy = href_from(route, "chainfall/privacy")
     support = href_from(route, "support/")
     chips = "".join(
-        f'<span>{escape(game["title"])} <em>({escape(game["status"])})</em></span>' for game in games
-    )
+        f'<span>{escape(game["title"])} <em>({escape(game.get("status") or stage_label(game))})</em></span>'
+        for game in games
+    ) or "<span>No titles listed yet</span>"
+    privacy_links = []
+    for game in games:
+        privacy = game.get("privacy") or {}
+        if privacy.get("url"):
+            privacy_links.append(
+                f'<a href="{escape(href_from(route, privacy["url"]))}">{escape(privacy.get("label") or game["title"] + " privacy")}</a>'
+            )
+    privacy_html = " · ".join(privacy_links) if privacy_links else f'<a href="{escape(href_from(route, "legal/"))}">Legal</a>'
     action = "Open the tester form" if external else "Email the studio to register"
+    fallback = (
+        "Use the approved tester form to register."
+        if external
+        else "The approved Google Form URL is not published yet. Email the studio with the Google Play address on your Android device."
+    )
     return f'''<section id="android-beta-signup" class="bs-beta-section" aria-labelledby="bs-beta-heading">
   <div class="shell bs-beta-inner">
     <div class="bs-beta-copy">
       <p class="eyebrow bs-beta-eyebrow">Android testing · Boredom Slayers</p>
       <h2 id="bs-beta-heading">Help us slay boredom before launch.</h2>
-      <p class="bs-beta-lead">We're recruiting Android players to test Boredom Slayers games before public release. Chainfall is in Google Play internal testing. Multiply Mayhem, Shred Everything and Dig to Hell are preparing for commercial release. None of these titles is publicly available yet.</p>
+      <p class="bs-beta-lead">{escape(tester_lead(games))}</p>
       <ul class="bs-beta-list">
-        <li><strong>Chainfall first:</strong> Internal testing is live for the twin-stick starfighter ricochet roguelite.</li>
-        <li><strong>The next three titles:</strong> Register interest for Multiply Mayhem, Shred Everything and Dig to Hell as they prepare for release.</li>
+        {"".join(f"<li><strong>{escape(game['title'])}:</strong> {escape(stage_sentence(game))}.</li>" for game in games)}
         <li><strong>Private by design:</strong> Tester email addresses are never published on this website.</li>
       </ul>
     </div>
     <div class="bs-beta-card" role="region" aria-label="Android tester registration">
       <p class="bs-beta-badge">Android · Google Play testing</p>
       <h3>Join the Boredom Slayers tester crew</h3>
-      <p class="bs-beta-note">Use the Google Play email address on your Android device so the studio can add you to the official tester list. This page does not collect or display tester emails.</p>
+      <p class="bs-beta-note">{escape(fallback)} This page does not collect or display tester emails.</p>
       <div class="bs-beta-games" aria-label="Games included in Android testing">{chips}</div>
       <a class="button bs-beta-cta" href="{escape(href)}"{rel}>{escape(action)} <span aria-hidden="true">↗</span></a>
-      <p class="bs-beta-privacy">Used strictly for Google Play testing invites and optional feedback. <a href="{escape(privacy)}">Chainfall privacy policy</a> · <a href="{escape(support)}">Questions? Contact support</a></p>
+      <p class="bs-beta-privacy">Used strictly for Google Play testing invites and optional feedback. {privacy_html} · <a href="{escape(support)}">Questions? Contact support</a></p>
     </div>
   </div>
 </section>'''
 
 
-def filter_bar():
-    filters = (
-        ("all", "All games"),
-        ("internal-testing", "Internal testing"),
-        ("preparing-release", "Preparing for release"),
-        ("space-combat", "Space combat"),
-        ("destruction", "Destruction"),
-        ("drilling", "Drilling"),
-        ("army-multiplier", "Army multiplier"),
-    )
+def filter_id(value: str) -> str:
+    return FILTER_ID_RE.sub("-", value.lower()).strip("-")
+
+
+def catalogue_filters(games: list[dict]) -> list[tuple[str, str, str]]:
+    filters = [("all", "All games", "all")]
+    seen_stages = []
+    for game in games:
+        stage = game.get("release_stage")
+        if stage and stage not in seen_stages:
+            seen_stages.append(stage)
+            filters.append((f"stage-{filter_id(stage)}", stage_label(game) if stage != "available" else "Available", f"stage:{stage}"))
+    seen_tags = []
+    for game in games:
+        for tag in game.get("tags") or []:
+            if tag in GENERIC_TAGS or tag in seen_tags:
+                continue
+            seen_tags.append(tag)
+            filters.append((f"tag-{filter_id(tag)}", tag.replace("-", " ").title(), f"tag:{tag}"))
+    return filters
+
+
+def filter_bar(games: list[dict]) -> str:
     controls = []
-    for index, (value, label) in enumerate(filters):
+    for index, (value, label, _) in enumerate(catalogue_filters(games)):
         checked = " checked" if index == 0 else ""
         controls.append(
             f'<input class="filter-input" type="radio" name="arcade-filter" id="filter-{value}"{checked}>'
@@ -253,8 +444,41 @@ def filter_bar():
     return "".join(controls)
 
 
+def filter_css(games: list[dict]) -> str:
+    rules = [".filter-input:checked + label { background: var(--arcade-gold); color: var(--ink); border-color: var(--arcade-gold); }"]
+    for value, _, kind in catalogue_filters(games):
+        if kind == "all":
+            continue
+        if kind.startswith("stage:"):
+            stage = kind.split(":", 1)[1]
+            rules.append(
+                f'#filter-{value}:checked ~ .arcade-grid .arcade-card:not([data-stage="{stage}"]) {{ display: none; }}'
+            )
+        elif kind.startswith("tag:"):
+            tag = kind.split(":", 1)[1]
+            rules.append(
+                f'#filter-{value}:checked ~ .arcade-grid .arcade-card:not([data-tags~="{tag}"]) {{ display: none; }}'
+            )
+    return "<style>" + " ".join(rules) + "</style>\n"
+
+
 def library(games, featured, config):
-    cards = "".join(game_card(game, "../", featured=game["id"] == featured["id"]) for game in games)
+    if games and featured:
+        cards = "".join(game_card(game, "../", featured=game["id"] == featured["id"]) for game in games)
+        hero = (
+            f'<div class="arcade-hero-art">{image(featured["hero"], "../", "(min-width: 48rem) 62vw, 94vw", True)}'
+            f'<span class="art-label">{escape(featured["hero"].get("credit", ""))}</span></div>'
+        )
+        library_block = f'''<div class="arcade-filters" role="radiogroup" aria-label="Filter the arcade library">
+    {filter_bar(games)}
+    <div class="arcade-grid">{cards}</div>
+    </div>'''
+        titles = ", ".join(game["title"] for game in games)
+        description = f"Short arcade games for life's slow moments. Explore {titles} from Boredom Slayers by Varnwake Studios."
+    else:
+        hero = ""
+        library_block = '<p class="arcade-empty">The Boredom Slayers catalogue is being prepared. Check back for playable arcade titles.</p>'
+        description = "Short arcade games for life's slow moments from Boredom Slayers by Varnwake Studios."
     collection = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
@@ -283,7 +507,7 @@ def library(games, featured, config):
       <p>Life is boring sometimes. We fix that.</p>
       <a class="button" href="#library">Browse the arcade <span aria-hidden="true">↓</span></a>
     </div>
-    <div class="arcade-hero-art">{image(featured["hero"], "../", "(min-width: 48rem) 62vw, 94vw", True)}<span class="art-label">{escape(featured["hero"].get("credit", ""))}</span></div>
+    {hero}
   </div>
 </section>
 <section class="shell section arcade-intro">
@@ -291,20 +515,52 @@ def library(games, featured, config):
     <p class="eyebrow">Our approach</p>
     <h2>Short arcade games.<br>Premium visual presentation.</h2>
     {arcade_intro()}
+    {announcement_list(games)}
   </div>
   {pillars()}
 </section>
 <section id="library" class="arcade-library">
   <div class="shell section">
     <h2>The arcade library</h2>
-    <div class="arcade-filters" role="radiogroup" aria-label="Filter the arcade library">
-    {filter_bar()}
-    <div class="arcade-grid">{cards}</div>
-    </div>
+    {library_block}
   </div>
 </section>
 {tester_section(config, "arcade/", games)}'''
-    return body, json_ld(collection)
+    return body, json_ld(collection) + "\n" + (filter_css(games) if games else ""), description
+
+
+def trailer_markup(game, prefix):
+    trailer = game.get("trailer")
+    if not trailer:
+        return ""
+    width = trailer.get("width", 406)
+    height = trailer.get("height", 720)
+    poster = trailer.get("poster")
+    poster_attr = f' poster="{escape(prefix + poster)}"' if poster else ""
+    label = trailer.get("aria_label") or f'{game["title"]} gameplay trailer'
+    summary = trailer.get("summary") or game.get("short_description") or f'{game["title"]} gameplay trailer.'
+    fallback_img = ""
+    if poster:
+        fallback_img = (
+            f'<img src="{escape(prefix + poster)}" alt="{escape(label)}" width="{width}" height="{height}">'
+        )
+    captions = (
+        f'<track kind="captions" src="{escape(prefix + trailer["captions"])}" srclang="en" label="English">'
+        if trailer.get("captions")
+        else ""
+    )
+    return f'''<figure class="trailer-player">
+  <video controls playsinline muted preload="metadata"{poster_attr} width="{width}" height="{height}" aria-label="{escape(label)}">
+    <source src="{escape(prefix + trailer["src"])}" type="video/mp4">{captions}
+    {fallback_img}
+  </video>
+  <figcaption>
+    <details>
+      <summary>Gameplay summary</summary>
+      <p>{escape(summary)}</p>
+    </details>
+  </figcaption>
+</figure>'''
 
 
 def media(game, prefix):
@@ -312,19 +568,7 @@ def media(game, prefix):
         f'<figure>{image(item, prefix, "(min-width: 48rem) 30vw, 94vw")}<figcaption>{escape(item["alt"])}</figcaption></figure>'
         for item in game.get("screenshots") or []
     )
-    trailer = game.get("trailer")
-    video = ""
-    if trailer:
-        captions = (
-            f'<track kind="captions" src="{escape(prefix + trailer["captions"])}" srclang="en" label="English">'
-            if trailer.get("captions")
-            else ""
-        )
-        poster = f' poster="{escape(prefix + trailer["poster"])}"' if trailer.get("poster") else ""
-        video = (
-            f'<video controls playsinline preload="none"{poster}>'
-            f'<source src="{escape(prefix + trailer["src"])}" type="video/mp4">{captions}</video>'
-        )
+    video = trailer_markup(game, prefix)
     content = video + (f'<div class="arcade-media-grid">{screenshots}</div>' if screenshots else "")
     return content or "<p>Gameplay screenshots and a trailer will be added when approved captures are available.</p>"
 
@@ -346,14 +590,15 @@ def platform_links(game, route, config):
         links.append(f'<a class="button" href="{escape(url)}">{label} <span aria-hidden="true">↗</span></a>')
     optin = game.get("tester_optin") or {}
     if not links and optin.get("enabled"):
-        target = optin.get("url") or "#android-beta-signup"
-        if target.startswith("#") or target.startswith("../#"):
+        href, external = tester_href(config, game)
+        if not external:
             href = "#android-beta-signup"
-        else:
-            href = href_from(route, target)
-        links.append(f'<a class="button" href="{escape(href)}">{escape(optin.get("label", "Join Android testing"))} <span aria-hidden="true">↓</span></a>')
-        if optin.get("note"):
-            links.append(f'<p class="tester-note">{escape(optin["note"])}</p>')
+        rel = ' target="_blank" rel="noopener noreferrer"' if external else ""
+        links.append(
+            f'<a class="button" href="{escape(href)}"{rel}>{escape(optin.get("label", "Join Android testing"))} <span aria-hidden="true">↓</span></a>'
+        )
+        note = optin.get("note") or stage_sentence(game) + "."
+        links.append(f'<p class="tester-note">{escape(note)}</p>')
     return f'<div class="hero-actions">{"".join(links)}</div>' if links else ""
 
 
@@ -362,6 +607,8 @@ def related_strip(game, games, route):
     related = [lookup[slug] for slug in game.get("cross_promo_slugs", []) if slug in lookup][:3]
     if not related:
         related = [item for item in games if item["slug"] != game["slug"]][:3]
+    if not related:
+        return ""
     prefix = prefix_for(route)
     cards = "".join(game_card(item, prefix) for item in related)
     return f'''<section class="arcade-related" aria-labelledby="related-title">
@@ -429,7 +676,7 @@ def detail(game, games, config):
   <div class="shell arcade-hero-inner">
     <div>
       <a class="text-link arcade-back" href="{escape(back)}">← Boredom Slayers</a>
-      <p class="eyebrow status">{escape(game["status"])} · {escape(game["category"])}</p>
+      <p class="eyebrow status">{escape(game.get("status") or stage_label(game))} · {escape(game["category"])}</p>
       {logo}
       <h1>{escape(game["title"])}</h1>
       <p class="arcade-tagline">{escape(game["tagline"])}</p>
@@ -458,9 +705,51 @@ def detail(game, games, config):
     return body, game_schema(game, route)
 
 
+def route_is_protected(route: str) -> bool:
+    cleaned = route.strip().lstrip("/")
+    if cleaned in PROTECTED_ROUTES or cleaned.rstrip("/") in PROTECTED_ROUTES:
+        return True
+    if cleaned.startswith("assets/") or cleaned.rstrip("/").endswith("/privacy") or cleaned.rstrip("/") == "privacy":
+        return True
+    if cleaned.rstrip("/") == "legal/terms":
+        return True
+    return False
+
+
+def validate_route_override(game: dict) -> None:
+    override = game.get("route_override")
+    if not override:
+        return
+    raw = str(override).strip()
+    if raw.startswith(("http://", "https://", "mailto:")):
+        raise ValueError(f'{game["id"]}: routeOverride must be a site-relative path')
+    if ".." in Path(raw).parts or ".." in raw:
+        raise ValueError(f'{game["id"]}: routeOverride cannot contain path traversal')
+    if raw.startswith("/") and not raw.startswith("//"):
+        # Root-relative site paths are allowed only after normalisation, but reject filesystem-absolute escapes.
+        normalised = normalise_route(raw)
+    elif raw.startswith("//") or raw.startswith("\\") or Path(raw).is_absolute():
+        raise ValueError(f'{game["id"]}: routeOverride cannot be an absolute path')
+    else:
+        normalised = normalise_route(raw)
+    if route_is_protected(normalised):
+        raise ValueError(f'{game["id"]}: routeOverride collides with a protected route')
+    resolved_root = Path("/tmp/route-root")
+    candidate = (resolved_root / normalised).resolve()
+    if resolved_root not in candidate.parents and candidate != resolved_root:
+        raise ValueError(f'{game["id"]}: routeOverride escapes the site root')
+
+
 def validate(games):
+    if not games:
+        return
     slugs = [game["slug"] for game in games]
     ids = [game["id"] for game in games]
+    for game in games:
+        validate_route_override(game)
+        stage = game.get("release_stage")
+        if stage and stage not in STAGE_LABELS:
+            raise ValueError(f'{game["id"]}: unsupported release_stage {stage}')
     routes = [game_route(game) for game in games]
     if len(set(slugs)) != len(games) or len(set(ids)) != len(games) or len(set(routes)) != len(games):
         raise ValueError("Each game needs a unique ID, slug and route")
@@ -472,25 +761,43 @@ def validate(games):
 
 
 def featured_game(games):
+    if not games:
+        return None
     featured = next((game for game in games if game.get("featured")), None)
     return featured or games[0]
 
 
-def orphan_routes(games):
-    active = {game["slug"] for game in games if not game.get("route_override")}
-    arcade = ROOT / "arcade"
-    if not arcade.exists():
+def load_manifest(site: Site) -> list[str]:
+    if not site.manifest.exists():
         return []
-    found = []
-    for path in sorted(arcade.glob("*/index.html")):
-        slug = path.parent.name
-        if slug not in active:
-            found.append(path.parent)
-    return found
+    data = load_json(site.manifest)
+    return list(data.get("files") or [])
 
 
-def write_sitemap(games, lastmod):
-    content = SITEMAP.read_text()
+def is_manual_file(path: Path) -> bool:
+    return path.name in MANUAL_FILENAMES or path.name.endswith("privacy.html")
+
+
+def prune_stale(site: Site, current_files: list[str]) -> list[str]:
+    previous = load_manifest(site)
+    stale = [rel for rel in previous if rel not in current_files]
+    removed = []
+    for rel in stale:
+        path = site.root / rel
+        if not path.exists() or is_manual_file(path):
+            continue
+        if path.name != "index.html":
+            continue
+        path.unlink()
+        removed.append(rel)
+        parent = path.parent
+        if parent != site.root and parent.exists() and not any(parent.iterdir()):
+            parent.rmdir()
+    return removed
+
+
+def write_sitemap(site: Site, games, lastmod):
+    content = site.sitemap.read_text()
     if "<!-- arcade:start -->" not in content:
         content = content.replace(
             "</urlset>",
@@ -505,42 +812,59 @@ def write_sitemap(games, lastmod):
         content,
         flags=re.S,
     )
-    if "https://varnwake.com/press/" not in updated:
-        updated = updated.replace(
-            "  <!-- arcade:start -->",
-            "  <url><loc>https://varnwake.com/press/</loc></url>\n  <!-- arcade:start -->",
-        )
+    required = [
+        "https://varnwake.com/press/",
+        "https://varnwake.com/legal/terms",
+        "https://varnwake.com/chainfall/privacy",
+        "https://varnwake.com/multiply-mayhem/privacy",
+        "https://varnwake.com/shred-everything/privacy",
+        "https://varnwake.com/dig-to-hell/privacy",
+    ]
+    for needle in required:
+        if needle not in updated:
+            updated = updated.replace(
+                "  <!-- arcade:start -->",
+                f"  <url><loc>{needle}</loc></url>\n  <!-- arcade:start -->",
+            )
     if "https://varnwake.com/chainfall/privacy" not in updated:
         raise ValueError("Refusing to write a sitemap that drops /chainfall/privacy")
-    SITEMAP.write_text(updated)
+    site.sitemap.write_text(updated)
 
 
-def render(games, config, home):
-    games = sorted(games, key=lambda game: (game.get("order", 999), game["slug"]))
-    validate(games)
-    featured = featured_game(games)
-    home = re.sub(
-        r"(<!-- arcade:showcase:start -->\n).*?(<!-- arcade:showcase:end -->)",
-        lambda match: match.group(1) + home_showcase(games, featured) + "\n" + match.group(2),
+def replace_marker(home: str, start: str, end: str, content: str) -> str:
+    if start not in home or end not in home:
+        return home
+    return re.sub(
+        rf"({re.escape(start)}\n).*?({re.escape(end)})",
+        lambda match: match.group(1) + content + "\n" + match.group(2),
         home,
         flags=re.S,
     )
-    library_body, library_ld = library(games, featured, config)
+
+
+def render(site: Site, games, config, home):
+    games = sorted(games, key=lambda game: (game.get("order", 999), game["slug"]))
+    validate(games)
+    featured = featured_game(games)
+    home = replace_marker(home, "<!-- arcade:tester:start -->", "<!-- arcade:tester:end -->", home_tester_callout(games, config))
+    home = replace_marker(home, "<!-- arcade:showcase:start -->", "<!-- arcade:showcase:end -->", home_showcase(games, featured))
+    home = replace_marker(home, "<!-- arcade:signup:start -->", "<!-- arcade:signup:end -->", tester_section(config, "", games))
+    library_body, library_head, description = library(games, featured, config)
     pages = {
-        ROOT / "arcade/index.html": page(
+        site.root / "arcade/index.html": page(
             "arcade/",
             "Boredom Slayers Arcade | Varnwake Studios",
-            "Short arcade games for life's slow moments. Explore Chainfall, Multiply Mayhem, Shred Everything and Dig to Hell from Boredom Slayers by Varnwake Studios.",
+            description,
             "assets/arcade-social-1200x630.jpg",
             library_body,
             home,
-            extra_head=library_ld + "\n",
+            extra_head=library_head,
         )
     }
     for game in games:
         route = game_route(game)
         body, extra = detail(game, games, config)
-        target = ROOT / route / "index.html"
+        target = site.root / route / "index.html"
         pages[target] = page(
             route,
             game.get("seo_title") or f'{game["title"]} | Boredom Slayers',
@@ -556,38 +880,34 @@ def render(games, config, home):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Validate and report orphan routes without writing")
-    parser.add_argument("--prune", action="store_true", help="Remove orphaned arcade/<slug>/ directories")
-    parser.add_argument("--catalogue", default=str(CATALOGUE), help="Catalogue JSON path")
+    parser.add_argument("--check", action="store_true", help="Validate and report without writing")
+    parser.add_argument("--prune", action="store_true", help="Remove stale generator-managed files recorded in the manifest")
+    parser.add_argument("--catalogue", default="", help="Catalogue JSON path")
+    parser.add_argument("--root", default=str(ROOT), help="Site root")
     args = parser.parse_args(argv)
 
-    games = load_json(Path(args.catalogue))
-    config = load_json(CONFIG)
-    home = HOME.read_text()
-    rendered_home, pages = render(games, config, home)
-    orphans = orphan_routes(games)
-    if orphans:
-        print("Orphan arcade routes:", ", ".join(str(path.relative_to(ROOT)) for path in orphans), file=sys.stderr)
-        if args.prune and not args.check:
-            for path in orphans:
-                for child in sorted(path.rglob("*"), reverse=True):
-                    if child.is_file():
-                        child.unlink()
-                    elif child.is_dir():
-                        child.rmdir()
-                path.rmdir()
-            print("Pruned orphan routes")
-        elif not args.check:
-            print("Re-run with --prune to remove orphaned generated routes.", file=sys.stderr)
+    site = Site(Path(args.root).resolve())
+    catalogue = Path(args.catalogue) if args.catalogue else default_catalogue_path(site)
+    games = load_games(catalogue)
+    config = load_json(site.config)
+    home = site.home.read_text()
+    rendered_home, pages = render(site, games, config, home)
+    current_files = [str(path.relative_to(site.root)) for path in pages]
     if args.check:
-        print(f"Catalogue valid: {len(games)} games; featured fallback is {featured_game(sorted(games, key=lambda g: (g.get('order', 999), g['slug'])))['slug']}")
+        featured = featured_game(sorted(games, key=lambda g: (g.get("order", 999), g["slug"])))
+        featured_slug = featured["slug"] if featured else "none"
+        print(f"Catalogue valid: {len(games)} games; featured fallback is {featured_slug}")
         return 0
 
-    HOME.write_text(rendered_home)
+    site.home.write_text(rendered_home)
     for path, content in pages.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content)
-    write_sitemap(games, config.get("generated_on", "2026-12-26"))
+    write_sitemap(site, games, config.get("generated_on", "2026-12-26"))
+    removed = prune_stale(site, current_files)
+    if removed:
+        print("Pruned generator-managed files:", ", ".join(removed))
+    site.manifest.write_text(json.dumps({"files": current_files}, indent=2) + "\n")
     print(f"Wrote {len(pages)} generated pages for {len(games)} games")
     return 0
 

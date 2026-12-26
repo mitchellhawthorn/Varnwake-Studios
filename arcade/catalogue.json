@@ -13,7 +13,14 @@
     "status": "Internal testing (Android)",
     "featured": true,
     "category": "Twin-stick ricochet roguelite",
-    "tags": ["arcade", "space-combat", "roguelite", "ricochet", "offline", "android-testing"],
+    "tags": [
+      "arcade",
+      "space-combat",
+      "roguelite",
+      "ricochet",
+      "offline",
+      "android-testing"
+    ],
     "accent_colour": "#5eead4",
     "tagline": "A shot that misses can still turn the battle.",
     "short_description": "Pilot a starfighter, bank shots through enemy fleets, time Deflect, and trigger cascading chain reactions.",
@@ -24,19 +31,53 @@
     ],
     "highlights_heading": "Key features",
     "development_targets": [
-      ["Twin-stick or Classic controls", "Fly and fire independently, or plan each volley in Classic mode. Stick placement, hand swap, reduced motion and stationary controls are included."],
-      ["Deflect and chain reactions", "Time Deflect to turn enemy fire back on the fleet, then set off cascading overloads that clear a path through the wave."],
-      ["Pilots, chassis and Field Fabricator", "Pair Rook with Hive for deployed weapons, or put Nyx in a Phantom and keep moving. Spend run credits on rare modules and weapon evolutions."]
+      [
+        "Twin-stick or Classic controls",
+        "Fly and fire independently, or plan each volley in Classic mode. Stick placement, hand swap, reduced motion and stationary controls are included."
+      ],
+      [
+        "Deflect and chain reactions",
+        "Time Deflect to turn enemy fire back on the fleet, then set off cascading overloads that clear a path through the wave."
+      ],
+      [
+        "Pilots, chassis and Field Fabricator",
+        "Pair Rook with Hive for deployed weapons, or put Nyx in a Phantom and keep moving. Spend run credits on rare modules and weapon evolutions."
+      ]
     ],
     "modes": [
-      ["Campaign", "Follow the failing gateway network across twelve sectors, protect allies and face the Wardens."],
-      ["Endless", "See how long an evolved build can survive an escalating fleet."],
-      ["Expeditions", "Take branching routes, recruit crew, weigh pacts, then extract or risk the haul."],
-      ["Engineering Lab", "Try weapons and synergies without risking progression."]
+      [
+        "Campaign",
+        "Follow the failing gateway network across twelve sectors, protect allies and face the Wardens."
+      ],
+      [
+        "Endless",
+        "See how long an evolved build can survive an escalating fleet."
+      ],
+      [
+        "Expeditions",
+        "Take branching routes, recruit crew, weigh pacts, then extract or risk the haul."
+      ],
+      [
+        "Engineering Lab",
+        "Try weapons and synergies without risking progression."
+      ]
     ],
     "hero": {
       "src": "assets/chainfall/hero-1440.webp",
-      "variants": [[640, "assets/chainfall/hero-640.webp"], [960, "assets/chainfall/hero-960.webp"], [1440, "assets/chainfall/hero-1440.webp"]],
+      "variants": [
+        [
+          640,
+          "assets/chainfall/hero-640.webp"
+        ],
+        [
+          960,
+          "assets/chainfall/hero-960.webp"
+        ],
+        [
+          1440,
+          "assets/chainfall/hero-1440.webp"
+        ]
+      ],
       "width": 1440,
       "height": 960,
       "alt": "A Chainfall starfighter weaves through an enemy fleet in a dark cosmic arena",
@@ -45,7 +86,16 @@
     },
     "thumbnail": {
       "src": "assets/chainfall/card-960.webp",
-      "variants": [[640, "assets/chainfall/card-640.webp"], [960, "assets/chainfall/card-960.webp"]],
+      "variants": [
+        [
+          640,
+          "assets/chainfall/card-640.webp"
+        ],
+        [
+          960,
+          "assets/chainfall/card-960.webp"
+        ]
+      ],
       "width": 960,
       "height": 640,
       "alt": "Chainfall twin-stick starfighter combat with Deflect controls visible",
@@ -54,20 +104,77 @@
     },
     "social_image": "assets/chainfall/social-1200x630.jpg",
     "screenshots": [
-      {"src": "assets/chainfall/shot-01-prism-warden.webp", "variants": [[720, "assets/chainfall/shot-01-prism-warden-720.webp"]], "width": 1080, "height": 1920, "alt": "Prism Warden encounter with twin-stick controls and Deflect ready"},
-      {"src": "assets/chainfall/shot-02-perfect-defence.webp", "variants": [[720, "assets/chainfall/shot-02-perfect-defence-720.webp"]], "width": 1080, "height": 1920, "alt": "Perfect Defence counter against the Prism Warden"},
-      {"src": "assets/chainfall/shot-03-endless-fleet.webp", "variants": [[720, "assets/chainfall/shot-03-endless-fleet-720.webp"]], "width": 1080, "height": 1920, "alt": "Endless survival run against a clustered enemy fleet"},
-      {"src": "assets/chainfall/shot-04-command.webp", "variants": [[720, "assets/chainfall/shot-04-command-720.webp"]], "width": 1080, "height": 1920, "alt": "Chainfall Galactic Command hangar with the Vanguard starfighter"}
+      {
+        "src": "assets/chainfall/shot-01-prism-warden.webp",
+        "variants": [
+          [
+            720,
+            "assets/chainfall/shot-01-prism-warden-720.webp"
+          ]
+        ],
+        "width": 1080,
+        "height": 1920,
+        "alt": "Prism Warden encounter with twin-stick controls and Deflect ready"
+      },
+      {
+        "src": "assets/chainfall/shot-02-perfect-defence.webp",
+        "variants": [
+          [
+            720,
+            "assets/chainfall/shot-02-perfect-defence-720.webp"
+          ]
+        ],
+        "width": 1080,
+        "height": 1920,
+        "alt": "Perfect Defence counter against the Prism Warden"
+      },
+      {
+        "src": "assets/chainfall/shot-03-endless-fleet.webp",
+        "variants": [
+          [
+            720,
+            "assets/chainfall/shot-03-endless-fleet-720.webp"
+          ]
+        ],
+        "width": 1080,
+        "height": 1920,
+        "alt": "Endless survival run against a clustered enemy fleet"
+      },
+      {
+        "src": "assets/chainfall/shot-04-command.webp",
+        "variants": [
+          [
+            720,
+            "assets/chainfall/shot-04-command-720.webp"
+          ]
+        ],
+        "width": 1080,
+        "height": 1920,
+        "alt": "Chainfall Galactic Command hangar with the Vanguard starfighter"
+      }
     ],
     "trailer": {
       "src": "assets/chainfall/chainfall-preview.mp4",
       "poster": "assets/chainfall/hero-960.webp",
-      "captions": null
+      "captions": null,
+      "width": 406,
+      "height": 720,
+      "aria_label": "Chainfall gameplay trailer showing twin-stick starfighter combat, Deflect and chain reactions",
+      "summary": "A Chainfall starfighter weaves through an enemy fleet, firing independently of flight, timing Deflect, and triggering cascading chain reactions."
     },
     "platforms": {
-      "android": {"available": false, "url": null},
-      "ios": {"available": false, "url": null},
-      "browser": {"available": false, "url": null}
+      "android": {
+        "available": false,
+        "url": null
+      },
+      "ios": {
+        "available": false,
+        "url": null
+      },
+      "browser": {
+        "available": false,
+        "url": null
+      }
     },
     "tester_optin": {
       "enabled": true,
@@ -75,11 +182,27 @@
       "url": "#android-beta-signup",
       "note": "Google Play internal testing is live. Chainfall is not publicly available yet."
     },
-    "privacy": {"url": "chainfall/privacy", "label": "Chainfall privacy policy"},
-    "support": {"url": "support/", "label": "Studio support"},
-    "cross_promo_slugs": ["multiply-mayhem", "shred-everything", "dig-to-hell"],
-    "genre": ["Arcade", "Action", "Roguelite", "Space Shooter"],
-    "keywords": "Chainfall, ricochet arcade, twin-stick starfighter roguelite, Boredom Slayers, Varnwake Studios"
+    "privacy": {
+      "url": "chainfall/privacy",
+      "label": "Chainfall privacy policy"
+    },
+    "support": {
+      "url": "support/",
+      "label": "Studio support"
+    },
+    "cross_promo_slugs": [
+      "multiply-mayhem",
+      "shred-everything",
+      "dig-to-hell"
+    ],
+    "genre": [
+      "Arcade",
+      "Action",
+      "Roguelite",
+      "Space Shooter"
+    ],
+    "keywords": "Chainfall, ricochet arcade, twin-stick starfighter roguelite, Boredom Slayers, Varnwake Studios",
+    "play_optin_url": ""
   },
   {
     "schema_version": "2.0",
@@ -95,7 +218,14 @@
     "status": "Preparing for release",
     "featured": false,
     "category": "Army evolution arcade",
-    "tags": ["arcade", "runner", "army-multiplier", "humour", "offline", "android-testing"],
+    "tags": [
+      "arcade",
+      "runner",
+      "army-multiplier",
+      "humour",
+      "offline",
+      "android-testing"
+    ],
     "accent_colour": "#38bdf8",
     "tagline": "From sticks and stones to laser dinosaurs.",
     "short_description": "One finger to steer, swipe up to jump. Multiply a lone primitive army into rocket troops and laser-eyed dinosaurs.",
@@ -106,13 +236,35 @@
     ],
     "highlights_heading": "Key features",
     "development_targets": [
-      ["One-finger steer and swipe-up jump", "Automatic firing with snappy runs built for short sessions."],
-      ["Five eras, 20 weapons and 12 forms", "Escalate from bows and cannons to rocket troops, plasma forms and laser-eyed dinosaurs."],
-      ["Six battlefields and MAYHEMDEX", "Dodge marked strikes, break guardian armour before time expires, and track every pairing you discover."]
+      [
+        "One-finger steer and swipe-up jump",
+        "Automatic firing with snappy runs built for short sessions."
+      ],
+      [
+        "Five eras, 20 weapons and 12 forms",
+        "Escalate from bows and cannons to rocket troops, plasma forms and laser-eyed dinosaurs."
+      ],
+      [
+        "Six battlefields and MAYHEMDEX",
+        "Dodge marked strikes, break guardian armour before time expires, and track every pairing you discover."
+      ]
     ],
     "hero": {
       "src": "assets/multiply-mayhem/hero-1440.webp",
-      "variants": [[640, "assets/multiply-mayhem/hero-640.webp"], [960, "assets/multiply-mayhem/hero-960.webp"], [1440, "assets/multiply-mayhem/hero-1440.webp"]],
+      "variants": [
+        [
+          640,
+          "assets/multiply-mayhem/hero-640.webp"
+        ],
+        [
+          960,
+          "assets/multiply-mayhem/hero-960.webp"
+        ],
+        [
+          1440,
+          "assets/multiply-mayhem/hero-1440.webp"
+        ]
+      ],
       "width": 1440,
       "height": 960,
       "alt": "A multiplying army charges a bridge packed with enemy troops in Multiply Mayhem",
@@ -121,7 +273,16 @@
     },
     "thumbnail": {
       "src": "assets/multiply-mayhem/card-960.webp",
-      "variants": [[640, "assets/multiply-mayhem/card-640.webp"], [960, "assets/multiply-mayhem/card-960.webp"]],
+      "variants": [
+        [
+          640,
+          "assets/multiply-mayhem/card-640.webp"
+        ],
+        [
+          960,
+          "assets/multiply-mayhem/card-960.webp"
+        ]
+      ],
       "width": 960,
       "height": 640,
       "alt": "Multiply Mayhem army advancing toward enemy ranks on a stone bridge",
@@ -130,15 +291,65 @@
     },
     "social_image": "assets/multiply-mayhem/social-1200x630.jpg",
     "screenshots": [
-      {"src": "assets/multiply-mayhem/shot-01-bridge.webp", "variants": [[720, "assets/multiply-mayhem/shot-01-bridge-720.webp"]], "width": 1080, "height": 1920, "alt": "Green army approaching a red enemy formation on a Multiply Mayhem bridge"},
-      {"src": "assets/multiply-mayhem/shot-03-t-rex.webp", "variants": [[720, "assets/multiply-mayhem/shot-03-t-rex-720.webp"]], "width": 1080, "height": 1920, "alt": "Cyan dinosaur army charging a red formation beneath a T-Rex guardian"},
-      {"src": "assets/multiply-mayhem/shot-05-ashwing.webp", "variants": [[720, "assets/multiply-mayhem/shot-05-ashwing-720.webp"]], "width": 1080, "height": 1920, "alt": "Armoured army firing cyan beams toward an Ashwing guardian"}
+      {
+        "src": "assets/multiply-mayhem/shot-01-bridge.webp",
+        "variants": [
+          [
+            720,
+            "assets/multiply-mayhem/shot-01-bridge-720.webp"
+          ]
+        ],
+        "width": 1080,
+        "height": 1920,
+        "alt": "Green army approaching a red enemy formation on a Multiply Mayhem bridge"
+      },
+      {
+        "src": "assets/multiply-mayhem/shot-03-t-rex.webp",
+        "variants": [
+          [
+            720,
+            "assets/multiply-mayhem/shot-03-t-rex-720.webp"
+          ]
+        ],
+        "width": 1080,
+        "height": 1920,
+        "alt": "Cyan dinosaur army charging a red formation beneath a T-Rex guardian"
+      },
+      {
+        "src": "assets/multiply-mayhem/shot-05-ashwing.webp",
+        "variants": [
+          [
+            720,
+            "assets/multiply-mayhem/shot-05-ashwing-720.webp"
+          ]
+        ],
+        "width": 1080,
+        "height": 1920,
+        "alt": "Armoured army firing cyan beams toward an Ashwing guardian"
+      }
     ],
-    "trailer": null,
+    "trailer": {
+      "src": "assets/media/trailers/multiply-mayhem-preview.mp4",
+      "poster": "assets/media/trailers/multiply-mayhem-poster.webp",
+      "captions": null,
+      "width": 406,
+      "height": 720,
+      "aria_label": "Multiply Mayhem gameplay trailer showing a multiplying army advancing across a bridge",
+      "summary": "A lone primitive army runs forward, passes through multiplication gates, and grows into a larger force while firing automatically."
+    },
     "platforms": {
-      "android": {"available": false, "url": null},
-      "ios": {"available": false, "url": null},
-      "browser": {"available": false, "url": null}
+      "android": {
+        "available": false,
+        "url": null
+      },
+      "ios": {
+        "available": false,
+        "url": null
+      },
+      "browser": {
+        "available": false,
+        "url": null
+      }
     },
     "tester_optin": {
       "enabled": true,
@@ -146,11 +357,26 @@
       "url": "#android-beta-signup",
       "note": "Preparing for commercial release. Not publicly available yet."
     },
-    "privacy": {"url": "legal/", "label": "Privacy and legal"},
-    "support": {"url": "support/", "label": "Studio support"},
-    "cross_promo_slugs": ["chainfall", "shred-everything", "dig-to-hell"],
-    "genre": ["Arcade", "Action", "Casual"],
-    "keywords": "Multiply Mayhem, army evolution arcade, Boredom Slayers, Varnwake Studios"
+    "privacy": {
+      "url": "multiply-mayhem/privacy",
+      "label": "Multiply Mayhem privacy policy"
+    },
+    "support": {
+      "url": "support/",
+      "label": "Studio support"
+    },
+    "cross_promo_slugs": [
+      "chainfall",
+      "shred-everything",
+      "dig-to-hell"
+    ],
+    "genre": [
+      "Arcade",
+      "Action",
+      "Casual"
+    ],
+    "keywords": "Multiply Mayhem, army evolution arcade, Boredom Slayers, Varnwake Studios",
+    "play_optin_url": ""
   },
   {
     "schema_version": "2.0",
@@ -166,7 +392,14 @@
     "status": "Preparing for release",
     "featured": false,
     "category": "Destruction runner",
-    "tags": ["arcade", "destruction", "satisfying", "runner", "offline", "android-testing"],
+    "tags": [
+      "arcade",
+      "destruction",
+      "satisfying",
+      "runner",
+      "offline",
+      "android-testing"
+    ],
     "accent_colour": "#f59e0b",
     "tagline": "Grow your machine. Feed it the world.",
     "short_description": "Steer a growing industrial shredder down the road, evolve the machine, and chew through everything in your path.",
@@ -177,13 +410,35 @@
     ],
     "highlights_heading": "Key features",
     "development_targets": [
-      ["Six machine stages and heavy attachments", "Evolve from a Scrap Shredder toward the Extinction Machine with saws, jaws, drums and intakes."],
-      ["Readable destruction", "Chew through crates, furniture, vehicles and heavier wreckage as the machine grows."],
-      ["Sector bosses and ShredDex", "Finish each sector against an armoured boss, then continue into Endless and log every discovery."]
+      [
+        "Six machine stages and heavy attachments",
+        "Evolve from a Scrap Shredder toward the Extinction Machine with saws, jaws, drums and intakes."
+      ],
+      [
+        "Readable destruction",
+        "Chew through crates, furniture, vehicles and heavier wreckage as the machine grows."
+      ],
+      [
+        "Sector bosses and ShredDex",
+        "Finish each sector against an armoured boss, then continue into Endless and log every discovery."
+      ]
     ],
     "hero": {
       "src": "assets/shred-everything/hero-1440.webp",
-      "variants": [[640, "assets/shred-everything/hero-640.webp"], [960, "assets/shred-everything/hero-960.webp"], [1440, "assets/shred-everything/hero-1440.webp"]],
+      "variants": [
+        [
+          640,
+          "assets/shred-everything/hero-640.webp"
+        ],
+        [
+          960,
+          "assets/shred-everything/hero-960.webp"
+        ],
+        [
+          1440,
+          "assets/shred-everything/hero-1440.webp"
+        ]
+      ],
       "width": 1440,
       "height": 960,
       "alt": "A Shred Everything machine charging down a desert road toward roadside wreckage",
@@ -192,7 +447,16 @@
     },
     "thumbnail": {
       "src": "assets/shred-everything/card-960.webp",
-      "variants": [[640, "assets/shred-everything/card-640.webp"], [960, "assets/shred-everything/card-960.webp"]],
+      "variants": [
+        [
+          640,
+          "assets/shred-everything/card-640.webp"
+        ],
+        [
+          960,
+          "assets/shred-everything/card-960.webp"
+        ]
+      ],
       "width": 960,
       "height": 640,
       "alt": "Shred Everything industrial crusher chaining destruction on an open road",
@@ -201,15 +465,65 @@
     },
     "social_image": "assets/shred-everything/social-1200x630.jpg",
     "screenshots": [
-      {"src": "assets/shred-everything/shot-01-colossus.webp", "variants": [[720, "assets/shred-everything/shot-01-colossus-720.webp"]], "width": 1080, "height": 1920, "alt": "Titan Destroyer approaching The Armoured Colossus on a desert road"},
-      {"src": "assets/shred-everything/shot-04-mega-shred.webp", "variants": [[720, "assets/shred-everything/shot-04-mega-shred-720.webp"]], "width": 1080, "height": 1920, "alt": "Industrial Crusher triggering a Mega Shred chain on the road"},
-      {"src": "assets/shred-everything/shot-02-road.webp", "variants": [[720, "assets/shred-everything/shot-02-road-720.webp"]], "width": 1080, "height": 1920, "alt": "Shred Everything machine advancing along a debris-strewn road"}
+      {
+        "src": "assets/shred-everything/shot-01-colossus.webp",
+        "variants": [
+          [
+            720,
+            "assets/shred-everything/shot-01-colossus-720.webp"
+          ]
+        ],
+        "width": 1080,
+        "height": 1920,
+        "alt": "Titan Destroyer approaching The Armoured Colossus on a desert road"
+      },
+      {
+        "src": "assets/shred-everything/shot-04-mega-shred.webp",
+        "variants": [
+          [
+            720,
+            "assets/shred-everything/shot-04-mega-shred-720.webp"
+          ]
+        ],
+        "width": 1080,
+        "height": 1920,
+        "alt": "Industrial Crusher triggering a Mega Shred chain on the road"
+      },
+      {
+        "src": "assets/shred-everything/shot-02-road.webp",
+        "variants": [
+          [
+            720,
+            "assets/shred-everything/shot-02-road-720.webp"
+          ]
+        ],
+        "width": 1080,
+        "height": 1920,
+        "alt": "Shred Everything machine advancing along a debris-strewn road"
+      }
     ],
-    "trailer": null,
+    "trailer": {
+      "src": "assets/media/trailers/shred-everything-preview.mp4",
+      "poster": "assets/media/trailers/shred-everything-poster.webp",
+      "captions": null,
+      "width": 406,
+      "height": 720,
+      "aria_label": "Shred Everything gameplay trailer showing a growing industrial shredder chewing through roadside objects",
+      "summary": "A growing industrial shredder steers down the road, chews through objects in its path, and builds destruction combos."
+    },
     "platforms": {
-      "android": {"available": false, "url": null},
-      "ios": {"available": false, "url": null},
-      "browser": {"available": false, "url": null}
+      "android": {
+        "available": false,
+        "url": null
+      },
+      "ios": {
+        "available": false,
+        "url": null
+      },
+      "browser": {
+        "available": false,
+        "url": null
+      }
     },
     "tester_optin": {
       "enabled": true,
@@ -217,11 +531,26 @@
       "url": "#android-beta-signup",
       "note": "Preparing for commercial release. Not publicly available yet."
     },
-    "privacy": {"url": "legal/", "label": "Privacy and legal"},
-    "support": {"url": "support/", "label": "Studio support"},
-    "cross_promo_slugs": ["chainfall", "multiply-mayhem", "dig-to-hell"],
-    "genre": ["Arcade", "Action", "Casual"],
-    "keywords": "Shred Everything, destruction runner, Boredom Slayers, Varnwake Studios"
+    "privacy": {
+      "url": "shred-everything/privacy",
+      "label": "Shred Everything privacy policy"
+    },
+    "support": {
+      "url": "support/",
+      "label": "Studio support"
+    },
+    "cross_promo_slugs": [
+      "chainfall",
+      "multiply-mayhem",
+      "dig-to-hell"
+    ],
+    "genre": [
+      "Arcade",
+      "Action",
+      "Casual"
+    ],
+    "keywords": "Shred Everything, destruction runner, Boredom Slayers, Varnwake Studios",
+    "play_optin_url": ""
   },
   {
     "schema_version": "2.0",
@@ -237,7 +566,14 @@
     "status": "Preparing for release",
     "featured": false,
     "category": "Drilling arcade runner",
-    "tags": ["arcade", "drilling", "risk-reward", "progression", "offline", "android-testing"],
+    "tags": [
+      "arcade",
+      "drilling",
+      "risk-reward",
+      "progression",
+      "offline",
+      "android-testing"
+    ],
     "accent_colour": "#ef4444",
     "tagline": "Your drill is hungry and the ground is in the way.",
     "short_description": "One-thumb straight-down drilling. Outrun engine heat, ride the redline for richer ore, and chain explosive descents.",
@@ -248,13 +584,35 @@
     ],
     "highlights_heading": "Key features",
     "development_targets": [
-      ["Heat and redline risk-reward", "Manage engine heat with coolant and layer breaks, or push the redline for richer ore and Overdrive."],
-      ["Five drill evolutions in one run", "Transform from a rusty prospector rig through heavier machines to the Infernal Worldbreaker."],
-      ["Five layers and instant restart", "Clear readable hazards, chain explosive barrels, bank permanent upgrades and dive again offline."]
+      [
+        "Heat and redline risk-reward",
+        "Manage engine heat with coolant and layer breaks, or push the redline for richer ore and Overdrive."
+      ],
+      [
+        "Five drill evolutions in one run",
+        "Transform from a rusty prospector rig through heavier machines to the Infernal Worldbreaker."
+      ],
+      [
+        "Five layers and instant restart",
+        "Clear readable hazards, chain explosive barrels, bank permanent upgrades and dive again offline."
+      ]
     ],
     "hero": {
       "src": "assets/dig-to-hell/hero-1440.webp",
-      "variants": [[640, "assets/dig-to-hell/hero-640.webp"], [960, "assets/dig-to-hell/hero-960.webp"], [1440, "assets/dig-to-hell/hero-1440.webp"]],
+      "variants": [
+        [
+          640,
+          "assets/dig-to-hell/hero-640.webp"
+        ],
+        [
+          960,
+          "assets/dig-to-hell/hero-960.webp"
+        ],
+        [
+          1440,
+          "assets/dig-to-hell/hero-1440.webp"
+        ]
+      ],
       "width": 1440,
       "height": 960,
       "alt": "A glowing Dig to Hell drill rig unleashing a Hellquake in The Abyss",
@@ -263,7 +621,16 @@
     },
     "thumbnail": {
       "src": "assets/dig-to-hell/card-960.webp",
-      "variants": [[640, "assets/dig-to-hell/card-640.webp"], [960, "assets/dig-to-hell/card-960.webp"]],
+      "variants": [
+        [
+          640,
+          "assets/dig-to-hell/card-640.webp"
+        ],
+        [
+          960,
+          "assets/dig-to-hell/card-960.webp"
+        ]
+      ],
       "width": 960,
       "height": 640,
       "alt": "Dig to Hell chain reaction tearing through crystal cavern rock",
@@ -272,15 +639,65 @@
     },
     "social_image": "assets/dig-to-hell/social-1200x630.jpg",
     "screenshots": [
-      {"src": "assets/dig-to-hell/shot-01-hellquake.webp", "variants": [[720, "assets/dig-to-hell/shot-01-hellquake-720.webp"]], "width": 1080, "height": 1920, "alt": "Hellquake drill sequence in The Abyss with combo multipliers"},
-      {"src": "assets/dig-to-hell/shot-03-crystal-caverns.webp", "variants": [[720, "assets/dig-to-hell/shot-03-crystal-caverns-720.webp"]], "width": 1080, "height": 1920, "alt": "Crystal cavern chain reaction with ore, hazards and combo text"},
-      {"src": "assets/dig-to-hell/shot-02-descent.webp", "variants": [[720, "assets/dig-to-hell/shot-02-descent-720.webp"]], "width": 1080, "height": 1920, "alt": "Dig to Hell descent through underground rock with heat and depth meters"}
+      {
+        "src": "assets/dig-to-hell/shot-01-hellquake.webp",
+        "variants": [
+          [
+            720,
+            "assets/dig-to-hell/shot-01-hellquake-720.webp"
+          ]
+        ],
+        "width": 1080,
+        "height": 1920,
+        "alt": "Hellquake drill sequence in The Abyss with combo multipliers"
+      },
+      {
+        "src": "assets/dig-to-hell/shot-03-crystal-caverns.webp",
+        "variants": [
+          [
+            720,
+            "assets/dig-to-hell/shot-03-crystal-caverns-720.webp"
+          ]
+        ],
+        "width": 1080,
+        "height": 1920,
+        "alt": "Crystal cavern chain reaction with ore, hazards and combo text"
+      },
+      {
+        "src": "assets/dig-to-hell/shot-02-descent.webp",
+        "variants": [
+          [
+            720,
+            "assets/dig-to-hell/shot-02-descent-720.webp"
+          ]
+        ],
+        "width": 1080,
+        "height": 1920,
+        "alt": "Dig to Hell descent through underground rock with heat and depth meters"
+      }
     ],
-    "trailer": null,
+    "trailer": {
+      "src": "assets/media/trailers/dig-to-hell-preview.mp4",
+      "poster": "assets/media/trailers/dig-to-hell-poster.webp",
+      "captions": null,
+      "width": 406,
+      "height": 720,
+      "aria_label": "Dig to Hell gameplay trailer showing a drill rig descending through rock, ore and heat",
+      "summary": "A drill rig digs straight down, collects ore, manages engine heat, and chains explosive descents through underground layers."
+    },
     "platforms": {
-      "android": {"available": false, "url": null},
-      "ios": {"available": false, "url": null},
-      "browser": {"available": false, "url": null}
+      "android": {
+        "available": false,
+        "url": null
+      },
+      "ios": {
+        "available": false,
+        "url": null
+      },
+      "browser": {
+        "available": false,
+        "url": null
+      }
     },
     "tester_optin": {
       "enabled": true,
@@ -288,10 +705,25 @@
       "url": "#android-beta-signup",
       "note": "Preparing for commercial release. Not publicly available yet."
     },
-    "privacy": {"url": "legal/", "label": "Privacy and legal"},
-    "support": {"url": "support/", "label": "Studio support"},
-    "cross_promo_slugs": ["chainfall", "multiply-mayhem", "shred-everything"],
-    "genre": ["Arcade", "Action", "Casual"],
-    "keywords": "Dig to Hell, drilling arcade, Boredom Slayers, Varnwake Studios"
+    "privacy": {
+      "url": "dig-to-hell/privacy",
+      "label": "Dig to Hell privacy policy"
+    },
+    "support": {
+      "url": "support/",
+      "label": "Studio support"
+    },
+    "cross_promo_slugs": [
+      "chainfall",
+      "multiply-mayhem",
+      "shred-everything"
+    ],
+    "genre": [
+      "Arcade",
+      "Action",
+      "Casual"
+    ],
+    "keywords": "Dig to Hell, drilling arcade, Boredom Slayers, Varnwake Studios",
+    "play_optin_url": ""
   }
 ]

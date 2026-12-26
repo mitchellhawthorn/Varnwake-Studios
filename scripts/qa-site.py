@@ -65,6 +65,10 @@ def main() -> int:
     sitemap = (ROOT / "sitemap.xml").read_text()
     for needle in (
         "https://varnwake.com/chainfall/privacy",
+        "https://varnwake.com/multiply-mayhem/privacy",
+        "https://varnwake.com/shred-everything/privacy",
+        "https://varnwake.com/dig-to-hell/privacy",
+        "https://varnwake.com/legal/terms",
         "https://varnwake.com/chainfall/",
         "https://varnwake.com/",
     ):
