@@ -10,7 +10,7 @@
     "title": "Chainfall",
     "seo_title": "Chainfall: Ricochet Arcade | Boredom Slayers by Varnwake Studios",
     "logo": null,
-    "status": "Android Closed Beta (Open for 18+ Adult Testers)",
+    "status": "Android closed test live",
     "featured": true,
     "category": "Twin-stick ricochet roguelite",
     "tags": [
@@ -180,7 +180,7 @@
       "enabled": true,
       "label": "Join Android testing",
       "url": "#android-beta-signup",
-      "note": "Chainfall is in the 14-day closed test for 18+ adult testers and is not publicly available. Join the Google Group, complete the sign-up form, then use the Play opt-in link. If you are currently in the Chainfall internal test, leave the internal test first before opting in."
+      "note": "Chainfall is the live 14-day closed test and is not publicly available. 18+ eligibility applies to all Boredom Slayers closed tests. Join the Google Group, complete the sign-up form, then use the Play opt-in link. If you are currently in the Chainfall internal test, leave the internal test first before opting in."
     },
     "privacy": {
       "url": "chainfall/privacy",
@@ -355,7 +355,7 @@
       "enabled": true,
       "label": "Register for Android testing",
       "url": "#android-beta-signup",
-      "note": "Coming soon to Android. Not publicly available yet."
+      "note": "Coming soon to Android. The closed test is upcoming once confirmed live. Multiply Mayhem remains rated 13+ on the Play Store. Not publicly available yet."
     },
     "privacy": {
       "url": "multiply-mayhem/privacy",
@@ -389,7 +389,7 @@
     "title": "Shred Everything",
     "seo_title": "Shred Everything | Boredom Slayers Arcade by Varnwake Studios",
     "logo": null,
-    "status": "Preparing for release",
+    "status": "Upcoming closed test",
     "featured": false,
     "category": "Destruction runner",
     "tags": [
@@ -529,7 +529,7 @@
       "enabled": true,
       "label": "Register for Android testing",
       "url": "#android-beta-signup",
-      "note": "Preparing for commercial release. Not publicly available yet."
+      "note": "Upcoming once confirmed live. Not publicly available yet."
     },
     "privacy": {
       "url": "shred-everything/privacy",
@@ -563,7 +563,7 @@
     "title": "Dig to Hell",
     "seo_title": "Dig to Hell | Boredom Slayers Arcade by Varnwake Studios",
     "logo": null,
-    "status": "Preparing for release",
+    "status": "Upcoming closed test",
     "featured": false,
     "category": "Drilling arcade runner",
     "tags": [
@@ -703,7 +703,7 @@
       "enabled": true,
       "label": "Register for Android testing",
       "url": "#android-beta-signup",
-      "note": "Preparing for commercial release. Not publicly available yet."
+      "note": "Upcoming once confirmed live. Not publicly available yet."
     },
     "privacy": {
       "url": "dig-to-hell/privacy",

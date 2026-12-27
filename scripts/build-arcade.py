@@ -111,6 +111,10 @@ def normalise_game(game: dict) -> dict:
 
 EMAIL_RE = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
 TESTER_EXPECTATIONS = (
+    "18+ eligibility applies to all Boredom Slayers closed tests. "
+    "Only Chainfall is currently live for closed testing. "
+    "Shred Everything, Dig to Hell and Multiply Mayhem are upcoming once confirmed live. "
+    "Multiply Mayhem remains rated 13+ on the Play Store. "
     "The 14-day closed test asks you to stay opted in on an Android device through Google Play "
     "after the opt-in link is emailed. Genuine gameplay feedback is welcome. "
     "These titles are not publicly available on the Play Store yet."
@@ -211,12 +215,11 @@ def stage_sentence(game: dict) -> str:
     if stage == "available":
         return f"{title} is publicly available"
     if stage == "closed-testing":
-        status = game.get("status") or ""
-        if "18+" in status:
-            return f"{title} is in Android closed beta, open for 18+ adult testers"
-        return f"{title} is in Google Play closed testing"
+        return f"{title} is in the live Android closed test"
     if stage == "internal-testing":
         return f"{title} is in Google Play internal testing"
+    if (game.get("status") or "") == "Upcoming closed test":
+        return f"{title} is upcoming once confirmed live"
     if stage == "coming-soon":
         return f"{title} is coming soon to Android"
     if stage in {"in-development", "preparing-release"}:
@@ -429,21 +432,25 @@ def tester_group_html(config: dict) -> str:
         parsed = urlsplit(url)
         if parsed.scheme != "https" or not parsed.hostname:
             raise ValueError("testerGroupUrl must be empty or an HTTPS URL")
+    privacy = "Member lists and tester emails stay private to group managers."
     if not group and not url:
-        return "Approved testers are invited through the private Boredom Slayers Android tester group."
+        return (
+            "Public self-service joining is open for all four Boredom Slayers games. "
+            + privacy
+        )
     if url and group:
         return (
-            "Approved testers join the private Boredom Slayers Android tester group at "
-            f'<a href="{escape(url)}">{escape(url)}</a> ({escape(group)}).'
+            "Public self-service joining is open for all four Boredom Slayers games at "
+            f'<a href="{escape(url)}">{escape(url)}</a> ({escape(group)}). {privacy}'
         )
     if url:
         return (
-            "Approved testers join the private Boredom Slayers Android tester group at "
-            f'<a href="{escape(url)}">{escape(url)}</a>.'
+            "Public self-service joining is open for all four Boredom Slayers games at "
+            f'<a href="{escape(url)}">{escape(url)}</a>. {privacy}'
         )
     return (
-        "Approved testers are invited through the private Boredom Slayers Android tester group "
-        f"({escape(group)})."
+        "Public self-service joining is open for all four Boredom Slayers games "
+        f"({escape(group)}). {privacy}"
     )
 
 
