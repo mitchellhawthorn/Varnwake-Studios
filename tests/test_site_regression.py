@@ -113,7 +113,7 @@ class SiteRegressionTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
 
         payload = self.load_games()
-        payload["games"][1]["route_override"] = "legal/terms"
+        payload["games"][1]["route_override"] = "support/"
         self.save_games(payload)
         result = run_build(self.site, "--check")
         self.assertNotEqual(result.returncode, 0)
@@ -126,7 +126,6 @@ class SiteRegressionTests(unittest.TestCase):
             "multiply-mayhem/privacy.html",
             "shred-everything/privacy.html",
             "dig-to-hell/privacy.html",
-            "legal/terms.html",
             "app-ads.txt",
             "robots.txt",
             "CNAME",
@@ -138,9 +137,13 @@ class SiteRegressionTests(unittest.TestCase):
             "https://varnwake.com/multiply-mayhem/privacy",
             "https://varnwake.com/shred-everything/privacy",
             "https://varnwake.com/dig-to-hell/privacy",
-            "https://varnwake.com/legal/terms",
         ):
             self.assertIn(needle, sitemap)
+        self.assertNotIn("https://varnwake.com/legal/terms", sitemap)
+        self.assertFalse((self.site / "legal/terms.html").exists())
+        for path in self.site.rglob("*.html"):
+            html = path.read_text()
+            self.assertNotIn("legal/terms", html, str(path.relative_to(self.site)))
         chainfall = (self.site / "chainfall/index.html").read_text()
         mayhem = (self.site / "arcade/multiply-mayhem/index.html").read_text()
         self.assertIn("chainfall/privacy", chainfall)

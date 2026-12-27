@@ -40,8 +40,8 @@ The 404 links and styles use host-root paths for the custom domain.
 
 ## Commercial launch inputs
 
-- Supply an authorised public support channel, approved game terms where
-  applicable, and the official Google Play listing URLs. Replace each disabled
+- Supply an authorised public support channel and the official Google Play
+  listing URLs. Replace each disabled
   store button with a styled link to the verified listing and update its
   availability copy. Set the Play developer website to `https://varnwake.com/`
   once the site is verified.
@@ -66,7 +66,7 @@ Edit `arcade/games.json` and `arcade/site-config.json`, then run
 catalogue, generated HTML and sitemap. Use `--check` to validate without
 writing. Stale generator-managed pages are pruned from
 `arcade/generated-manifest.json` and never include manually maintained
-files such as `privacy.html` or `legal/terms.html`. Keep `/chainfall/privacy`,
+files such as `privacy.html`. Keep `/chainfall/privacy`,
 `app-ads.txt`, `robots.txt`, `CNAME` and existing compliance sitemap entries
 unchanged.
 

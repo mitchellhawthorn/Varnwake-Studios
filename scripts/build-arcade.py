@@ -38,8 +38,6 @@ PROTECTED_ROUTES = {
     "press/",
     "assets",
     "assets/",
-    "legal/terms",
-    "legal/terms/",
     "app-ads.txt",
     "robots.txt",
     "CNAME",
@@ -49,7 +47,6 @@ PROTECTED_ROUTES = {
 }
 MANUAL_FILENAMES = {
     "privacy.html",
-    "terms.html",
     "app-ads.txt",
     "robots.txt",
     "CNAME",
@@ -838,8 +835,6 @@ def route_is_protected(route: str) -> bool:
         return True
     if cleaned.startswith("assets/") or cleaned.rstrip("/").endswith("/privacy") or cleaned.rstrip("/") == "privacy":
         return True
-    if cleaned.rstrip("/") == "legal/terms":
-        return True
     return False
 
 
@@ -941,7 +936,6 @@ def write_sitemap(site: Site, games, lastmod):
     )
     required = [
         "https://varnwake.com/press/",
-        "https://varnwake.com/legal/terms",
         "https://varnwake.com/chainfall/privacy",
         "https://varnwake.com/multiply-mayhem/privacy",
         "https://varnwake.com/shred-everything/privacy",
