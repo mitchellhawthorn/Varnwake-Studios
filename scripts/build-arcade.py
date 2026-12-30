@@ -36,6 +36,8 @@ PROTECTED_ROUTES = {
     "afterbell/",
     "press",
     "press/",
+    "testers",
+    "testers/",
     "assets",
     "assets/",
     "app-ads.txt",

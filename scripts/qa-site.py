@@ -69,6 +69,7 @@ def main() -> int:
         "https://varnwake.com/shred-everything/privacy",
         "https://varnwake.com/dig-to-hell/privacy",
         "https://varnwake.com/chainfall/",
+        "https://varnwake.com/testers/",
         "https://varnwake.com/",
     ):
         if needle not in sitemap:
