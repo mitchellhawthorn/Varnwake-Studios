@@ -123,8 +123,8 @@ p { margin: 1rem 0; color: var(--muted); }
   .masthead, .footer-inner { align-items: flex-start; flex-direction: column; }
   .masthead { width: 100%; gap: .3rem; padding-top: .65rem; }
   .masthead .brand { margin-inline: 1.25rem; }
-  .masthead nav { width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
-  .masthead nav a { display: grid; place-items: center; min-height: 44px; padding: .2rem 0; font-size: .78rem; }
+  .masthead nav { width: 100%; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+  .masthead nav a { display: grid; place-items: center; min-height: 44px; padding: .2rem 0; font-size: .72rem; }
   .masthead nav a[aria-current] { background: #211d19; }
   h1, h2, h3 { overflow-wrap: break-word; }
   .studio-hero h1 { font-size: clamp(3rem, 11vw, 5rem); }
@@ -153,3 +153,40 @@ p { margin: 1rem 0; color: var(--muted); }
 }
 
 .game-card:hover, .game-card:focus-within { border-color: var(--gold); }
+
+/* Join Varnwake testers */
+.testers-page .interior h1 { max-width: 14ch; }
+.testers-hero .arcade-tagline { margin-top: .4rem; }
+.testers-jump { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin-top: 1.4rem; }
+.testers-jump a { display: grid; place-items: center; min-height: 44px; padding: .55rem .7rem; border: 1px solid var(--line); color: var(--ivory); text-decoration: none; background: var(--panel); font-size: .9rem; font-weight: 650; }
+.testers-jump a:hover { border-color: var(--gold); color: var(--gold); }
+.testers-alert { border-block: 1px solid var(--line); background: var(--panel); }
+.testers-alert .shell { padding-block: 1.4rem 1.6rem; }
+.testers-alert h2 { font-size: clamp(1.45rem, 4vw, 2rem); }
+.testers-alert p { max-width: 46rem; margin-bottom: 0; }
+.testers-steps h2 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); }
+.testers-steps-lead { max-width: 42rem; }
+.testers-step-list { margin: 1.5rem 0 0; padding: 0; list-style: none; display: grid; gap: 1rem; }
+.testers-step { padding: 1.2rem 1.15rem 1.3rem; border: 1px solid var(--line); background: var(--panel); }
+.testers-step h3 { font-size: clamp(1.45rem, 4vw, 1.9rem); }
+.testers-cta { width: 100%; justify-content: center; min-height: 48px; }
+.testers-game-link { margin-bottom: 0; }
+.testers-shot { margin: 1.1rem 0 0; max-width: 16rem; }
+.testers-shot img, .testers-coming-list img { width: 100%; height: auto; border: 1px solid var(--line); background: #101013; }
+.testers-shot figcaption, .testers-coming-list figcaption { margin-top: .4rem; color: var(--muted); font-size: .78rem; }
+.testers-coming { border-block: 1px solid var(--line); background: #162123; }
+.testers-coming h2 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); }
+.testers-coming-list { margin: 1.4rem 0 0; padding: 0; list-style: none; display: grid; gap: 1rem; }
+.testers-coming-list li { display: grid; gap: 1rem; padding: 1rem; border: 1px solid var(--line); background: var(--panel); }
+.testers-coming-list figure { margin: 0; max-width: 12rem; }
+.testers-coming-list h3 { font-size: 1.55rem; }
+.testers-coming-list .tagline { color: var(--ivory); font-weight: 550; margin-bottom: .35rem; }
+.testers-soon { margin-bottom: 0; color: var(--gold); font-weight: 650; }
+.testers-notes h2 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); }
+.testers-note-grid { margin-top: 1.4rem; }
+@media (min-width: 42rem) {
+  .testers-jump { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .testers-coming-list li { grid-template-columns: 9.5rem 1fr; align-items: start; }
+  .testers-coming-list figure { max-width: none; }
+  .testers-note-grid { grid-template-columns: repeat(3, 1fr); }
+}

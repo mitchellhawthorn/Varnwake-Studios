@@ -285,6 +285,76 @@ class SiteRegressionTests(unittest.TestCase):
         self.assertTrue((self.site / "assets/multiply-mayhem/icon.webp").exists())
         self.assertTrue((self.site / "assets/shred-everything/icon.webp").exists())
 
+    def test_testers_page_survives_build_and_keeps_join_flow(self):
+        privacy_before = (self.site / "chainfall/privacy.html").read_bytes()
+        result = run_build(self.site)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        testers_path = self.site / "testers/index.html"
+        self.assertTrue(testers_path.exists())
+        html = testers_path.read_text()
+        self.assertEqual((self.site / "chainfall/privacy.html").read_bytes(), privacy_before)
+        for needle in (
+            "https://groups.google.com/g/boredom-slayers-android-testers",
+            "https://play.google.com/apps/testing/com.varnwake.chainfall",
+            "https://play.google.com/store/apps/details?id=com.varnwake.chainfall",
+            "same Google account",
+            "Joining the group alone is not an opt-in",
+            "Joining the group alone does not put you on a game",
+            "at least 14 days",
+            "test cards only",
+            "nobody is charged",
+            "If a real card shows, cancel and tell us",
+            "free and voluntary",
+            "Kill boredom. Not time.",
+            "Shred Everything",
+            "Dig to Hell",
+            "Multiply Mayhem",
+            "Coming. No opt-in yet.",
+            "varnwakestudios@gmail.com",
+            "../support/",
+            "assets/chainfall/shot-01-prism-warden-720.webp",
+        ):
+            self.assertIn(needle, html, needle)
+        lowered = html.lower()
+        for forbidden in (
+            "docs.google.com/forms",
+            "play.google.com/apps/testing/com.varnwake.multiplymayhem",
+            "play.google.com/apps/testing/com.varnwake.shredeverything",
+            "play.google.com/apps/testing/com.varnwake.digtohell",
+            "assets/chainfall.webp",
+            "assets/chainfall.jpg",
+            "assets/chainfall/hero-",
+            "assets/chainfall/feature.webp",
+            "<form",
+            "google-analytics",
+            "googletagmanager",
+            "reward",
+            "payment",
+        ):
+            self.assertNotIn(forbidden, lowered, forbidden)
+        self.assertNotIn("testers needed", html.lower())
+        self.assertNotIn("testers we have", html.lower())
+        sitemap = (self.site / "sitemap.xml").read_text()
+        self.assertIn("https://varnwake.com/testers/", sitemap)
+        for existing in (
+            "https://varnwake.com/",
+            "https://varnwake.com/chainfall/",
+            "https://varnwake.com/afterbell/",
+            "https://varnwake.com/about/",
+            "https://varnwake.com/support/",
+            "https://varnwake.com/legal/",
+            "https://varnwake.com/chainfall/privacy",
+            "https://varnwake.com/shred-everything/privacy",
+            "https://varnwake.com/dig-to-hell/privacy",
+            "https://varnwake.com/multiply-mayhem/privacy",
+            "https://varnwake.com/press/",
+        ):
+            self.assertIn(existing, sitemap)
+        home = (self.site / "index.html").read_text()
+        self.assertIn('href="testers/"', home)
+        support = (self.site / "support/index.html").read_text()
+        self.assertIn('href="../testers/"', support)
+
 
 if __name__ == "__main__":
     unittest.main()
