@@ -357,7 +357,7 @@
         "enabled": true,
         "label": "Register for Android testing",
         "url": "#android-beta-signup",
-        "note": "Coming soon to Android. The closed test is upcoming once confirmed live. Multiply Mayhem remains rated 13+ on the Play Store. Not publicly available yet."
+        "note": "In development. Closed test coming soon. Multiply Mayhem remains rated 13+ on the Play Store."
       },
       "privacy": {
         "url": "multiply-mayhem/privacy",
@@ -531,7 +531,7 @@
         "enabled": true,
         "label": "Register for Android testing",
         "url": "#android-beta-signup",
-        "note": "Upcoming once confirmed live. Not publicly available yet."
+        "note": "In phone testing. Closed test coming soon."
       },
       "privacy": {
         "url": "shred-everything/privacy",
@@ -561,11 +561,11 @@
       "route_override": null,
       "package_id": "com.varnwake.digtohell",
       "order": 4,
-      "release_stage": "preparing-release",
+      "release_stage": "closed-testing",
       "title": "Dig to Hell",
       "seo_title": "Dig to Hell | Boredom Slayers Arcade by Varnwake Studios",
       "logo": null,
-      "status": "Upcoming closed test",
+      "status": "Android closed test live",
       "featured": false,
       "category": "Drilling arcade runner",
       "tags": [
@@ -705,7 +705,7 @@
         "enabled": true,
         "label": "Register for Android testing",
         "url": "#android-beta-signup",
-        "note": "Upcoming once confirmed live. Not publicly available yet."
+        "note": "Dig to Hell opt-in link: TO BE CONFIRMED BY MITCHELL. Dig to Hell install link: TO BE CONFIRMED BY MITCHELL."
       },
       "privacy": {
         "url": "dig-to-hell/privacy",

@@ -111,8 +111,8 @@ def normalise_game(game: dict) -> dict:
 EMAIL_RE = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
 TESTER_EXPECTATIONS = (
     "18+ eligibility applies to all Boredom Slayers closed tests. "
-    "Only Chainfall is currently live for closed testing. "
-    "Shred Everything, Dig to Hell and Multiply Mayhem are upcoming once confirmed live. "
+    "Chainfall and Dig to Hell are live Android closed tests. "
+    "Lootaroo, Shred Everything and Multiply Mayhem are coming soon. "
     "Multiply Mayhem remains rated 13+ on the Play Store. "
     "The 14-day closed test asks you to stay opted in on an Android device through Google Play "
     "after the opt-in link is emailed. Genuine gameplay feedback is welcome. "
@@ -218,7 +218,7 @@ def stage_sentence(game: dict) -> str:
     if stage == "internal-testing":
         return f"{title} is in Google Play internal testing"
     if (game.get("status") or "") == "Upcoming closed test":
-        return f"{title} is upcoming once confirmed live"
+        return f"{title} has an upcoming closed test"
     if stage == "coming-soon":
         return f"{title} is coming soon to Android"
     if stage in {"in-development", "preparing-release"}:
