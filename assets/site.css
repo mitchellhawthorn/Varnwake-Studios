@@ -192,3 +192,28 @@ p { margin: 1rem 0; color: var(--muted); }
   .testers-coming-list figure { max-width: none; }
   .testers-note-grid { grid-template-columns: repeat(3, 1fr); }
 }
+
+.studio-social {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  align-items: center;
+}
+.studio-social span { color: var(--ivory); }
+.site-footer nav a, .button, .text-link, .testers-jump a {
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 44px;
+  align-items: center;
+}
+.tester-expectations, .tester-note, .bs-beta-section, .prose, .testers-notes {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 41.99rem) {
+  .studio-social span { flex-basis: 100%; }
+  .masthead nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .masthead nav a { font-size: .9rem; }
+  .footer-inner nav, .studio-social { column-gap: 1rem; }
+  .testers-step, .bs-beta-card, .arcade-card, .hero-actions { min-width: 0; }
+  .button { max-width: 100%; white-space: normal; }
+}

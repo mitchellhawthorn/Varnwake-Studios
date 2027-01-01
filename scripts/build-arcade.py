@@ -111,11 +111,12 @@ def normalise_game(game: dict) -> dict:
 EMAIL_RE = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
 TESTER_EXPECTATIONS = (
     "18+ eligibility applies to all Boredom Slayers closed tests. "
-    "Only Chainfall is currently live for closed testing. "
-    "Shred Everything, Dig to Hell and Multiply Mayhem are upcoming once confirmed live. "
+    "Chainfall and Dig to Hell are live Android closed tests. "
+    "Lootaroo, Shred Everything and Multiply Mayhem are coming soon. "
     "Multiply Mayhem remains rated 13+ on the Play Store. "
-    "The 14-day closed test asks you to stay opted in on an Android device through Google Play "
-    "after the opt-in link is emailed. Genuine gameplay feedback is welcome. "
+    "Join the shared Google Group. The form registers interest. Joining the group alone is not an opt-in. "
+    "Use the same Google account to opt in for each open game and install it from Google Play. "
+    "For the 14-day closed test, stay opted in for at least 14 days, play and send feedback. "
     "These titles are not publicly available on the Play Store yet."
 )
 CHAINFALL_INTERNAL_NOTE = (
@@ -218,7 +219,9 @@ def stage_sentence(game: dict) -> str:
     if stage == "internal-testing":
         return f"{title} is in Google Play internal testing"
     if (game.get("status") or "") == "Upcoming closed test":
-        return f"{title} is upcoming once confirmed live"
+        return f"{title} has an upcoming closed test"
+    if stage == "coming-soon" and game["id"] == "lootaroo":
+        return "Lootaroo is coming soon. No opt-in yet"
     if stage == "coming-soon":
         return f"{title} is coming soon to Android"
     if stage in {"in-development", "preparing-release"}:
@@ -278,7 +281,7 @@ def home_tester_callout(games, config):
       <h2 id="home-tester-title">Register for Android testing</h2>
       <p>{escape(tester_lead(games))}</p>
       <p class="tester-expectations">{escape(TESTER_EXPECTATIONS)} {escape(CHAINFALL_INTERNAL_NOTE)}</p>
-      <p class="tester-expectations">{tester_group_html(config)}</p>
+      <p class="tester-expectations">{tester_group_html(config)} <a href="/testers/">See the four tester steps</a></p>
     </div>
     <a class="button"{tester_cta_attrs(target, external)}>{escape(action)} <span aria-hidden="true">↗</span></a>
   </div>
@@ -434,21 +437,21 @@ def tester_group_html(config: dict) -> str:
     privacy = "Member lists and tester emails stay private to group managers."
     if not group and not url:
         return (
-            "Public self-service joining is open for all four Boredom Slayers games. "
+            "Join the shared Boredom Slayers tester group. "
             + privacy
         )
     if url and group:
         return (
-            "Public self-service joining is open for all four Boredom Slayers games at "
-            f'<a href="{escape(url)}">{escape(url)}</a> ({escape(group)}). {privacy}'
+            "Join the shared Boredom Slayers tester group at "
+            f'<a href="{escape(url)}">Join the Google Group</a> ({escape(group)}). {privacy}'
         )
     if url:
         return (
-            "Public self-service joining is open for all four Boredom Slayers games at "
+            "Join the shared Boredom Slayers tester group at "
             f'<a href="{escape(url)}">{escape(url)}</a>. {privacy}'
         )
     return (
-        "Public self-service joining is open for all four Boredom Slayers games "
+        "Join the shared Boredom Slayers tester group "
         f"({escape(group)}). {privacy}"
     )
 
@@ -470,7 +473,7 @@ def tester_section(config, route, games):
     privacy_html = " · ".join(privacy_links) if privacy_links else f'<a href="{escape(href_from(route, "legal/"))}">Legal</a>'
     action = "Open the tester form" if external else "Email the studio to register"
     fallback = (
-        "Register with the official Google Form. Use the Google Play address on your Android device."
+        "Use the Google Form to register your interest with the Google account you use for Play."
         if external
         else "The approved Google Form URL is not published yet. Email the studio with the Google Play address on your Android device."
     )
@@ -489,9 +492,10 @@ def tester_section(config, route, games):
     <div class="bs-beta-card" role="region" aria-label="Android tester registration">
       <p class="bs-beta-badge">Android · Google Play testing</p>
       <h3>Join the Boredom Slayers tester crew</h3>
-      <p class="bs-beta-note">{escape(fallback)} {escape(TESTER_EXPECTATIONS)} This page does not collect or display tester emails.</p>
+      <p class="bs-beta-note">{escape(fallback)} This page does not collect or display tester emails.</p>
       <div class="bs-beta-games" aria-label="Games included in Android testing">{chips}</div>
       <a class="button bs-beta-cta"{tester_cta_attrs(href, external)}>{escape(action)} <span aria-hidden="true">↗</span></a>
+      <p><a class="text-link" href="{escape(href_from(route, 'testers/'))}">Tester steps, opt-in and installation links</a></p>
       {play_optin_links(games)}
       <p class="bs-beta-privacy">Used strictly for Google Play testing invites and optional feedback. {privacy_html} · <a href="{escape(support)}">Questions? Contact support</a></p>
     </div>
@@ -510,7 +514,7 @@ def press_tester_callout(config, games):
       <h2 id="press-tester-title">Register for Android testing</h2>
       <p>{escape(tester_lead(games))}</p>
       <p class="tester-expectations">{escape(TESTER_EXPECTATIONS)} {escape(CHAINFALL_INTERNAL_NOTE)}</p>
-      <p class="tester-expectations">{tester_group_html(config)}</p>
+      <p class="tester-expectations">{tester_group_html(config)} <a href="/testers/">See the four tester steps</a></p>
     </div>
     <a class="button"{tester_cta_attrs(target, external)}>{escape(action)} <span aria-hidden="true">↗</span></a>
   </div>
@@ -763,6 +767,8 @@ def game_schema(game, route):
         "author": {"@type": "Organization", "name": "Varnwake Studios", "url": ORIGIN},
         "publisher": {"@type": "Organization", "name": "Varnwake Studios (Boredom Slayers)", "url": ORIGIN + "arcade/"},
     }
+    if game["id"] == "lootaroo":
+        video.pop("playMode")
     crumbs = {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",

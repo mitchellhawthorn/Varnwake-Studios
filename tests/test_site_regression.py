@@ -264,7 +264,7 @@ class SiteRegressionTests(unittest.TestCase):
         home = (self.site / "index.html").read_text()
         self.assertIn("Android closed test live", chainfall)
         self.assertIn("18+ eligibility applies to all Boredom Slayers closed tests", home)
-        self.assertIn("Only Chainfall is currently live for closed testing", home)
+        self.assertIn("Chainfall and Dig to Hell are live Android closed tests", home)
         self.assertIn("Member lists and tester emails stay private to group managers", home)
         self.assertNotIn("Open for 18+ Adult Testers", chainfall)
         self.assertIn("https://play.google.com/apps/testing/com.varnwake.chainfall", chainfall)

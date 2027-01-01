@@ -228,3 +228,13 @@
   .trailer-player video { display: none; }
   .trailer-player .trailer-fallback, .trailer-player video img { display: block; width: 100%; height: auto; }
 }
+
+.arcade-hero-art:has(img[src$="/lootaroo/feature.webp"]),
+.card-art:has(img[src$="/lootaroo/feature.webp"]) {
+  background: var(--ink);
+  aspect-ratio: 1024 / 500;
+}
+.arcade-hero-art img[src$="/lootaroo/feature.webp"],
+.card-art img[src$="/lootaroo/feature.webp"] {
+  object-fit: contain;
+}
