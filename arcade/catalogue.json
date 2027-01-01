@@ -180,7 +180,7 @@
       "enabled": true,
       "label": "Join Android testing",
       "url": "#android-beta-signup",
-      "note": "Chainfall is the live 14-day closed test and is not publicly available. 18+ eligibility applies to all Boredom Slayers closed tests. Join the Google Group, complete the sign-up form, then use the Play opt-in link. If you are currently in the Chainfall internal test, leave the internal test first before opting in."
+      "note": "Chainfall build 54 is in closed testing."
     },
     "privacy": {
       "url": "chainfall/privacy",
@@ -353,7 +353,7 @@
     },
     "tester_optin": {
       "enabled": true,
-      "label": "Register for Android testing",
+      "label": "Register interest in Android testing",
       "url": "#android-beta-signup",
       "note": "In development. Closed test coming soon. Multiply Mayhem remains rated 13+ on the Play Store."
     },
@@ -527,7 +527,7 @@
     },
     "tester_optin": {
       "enabled": true,
-      "label": "Register for Android testing",
+      "label": "Register interest in Android testing",
       "url": "#android-beta-signup",
       "note": "In phone testing. Closed test coming soon."
     },
@@ -701,7 +701,7 @@
     },
     "tester_optin": {
       "enabled": true,
-      "label": "Register for Android testing",
+      "label": "Register interest in Android testing",
       "url": "#android-beta-signup",
       "note": "Dig to Hell opt-in link: TO BE CONFIRMED BY MITCHELL. Dig to Hell install link: TO BE CONFIRMED BY MITCHELL."
     },
