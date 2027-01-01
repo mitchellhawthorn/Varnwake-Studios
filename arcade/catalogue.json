@@ -725,5 +725,117 @@
     ],
     "keywords": "Dig to Hell, drilling arcade, Boredom Slayers, Varnwake Studios",
     "play_optin_url": ""
+  },
+  {
+    "schema_version": "2.0",
+    "id": "lootaroo",
+    "slug": "lootaroo",
+    "package_id": "com.varnwake.lootaroo",
+    "order": 0,
+    "release_stage": "coming-soon",
+    "title": "Lootaroo",
+    "seo_title": "Lootaroo | Boredom Slayers by Varnwake Studios",
+    "logo": null,
+    "status": "Coming soon. No opt-in yet.",
+    "featured": false,
+    "category": "One-thumb land grab",
+    "tags": [
+      "arcade",
+      "offline"
+    ],
+    "accent_colour": "#f5c76a",
+    "tagline": "Twelve outlaws. One island. 100 seconds to own the most of it.",
+    "short_description": "Loop land with your lasso and cut rivals’ ropes in a one-thumb race for territory.",
+    "description_heading": "Draw the line with your lasso",
+    "description": [
+      "Lootaroo is in Google review for closed testing. Coming soon. No opt-in yet.",
+      "Designed for ages 13+. Play offline without an account. Ads are optional and give you a bonus when you choose to watch. Optional purchases are Remove Ads and Starter Pack."
+    ],
+    "highlights_heading": "On the island",
+    "development_targets": [
+      [
+        "Claim territory",
+        "Loop your rope around land to claim it. Cut a rival’s rope before they close their loop."
+      ],
+      [
+        "Pick a power",
+        "Try Turbo, Kaboomeroo and Rollaroo across five islands."
+      ],
+      [
+        "Dress your outlaw",
+        "Spend coins won in play on hats and outfits. Take on daily missions, gain levels and earn prestige."
+      ]
+    ],
+    "hero": {
+      "src": "assets/lootaroo/feature.png",
+      "width": 1024,
+      "height": 500,
+      "alt": "Lootaroo promotional artwork for the one-thumb island land grab",
+      "credit": "Store artwork"
+    },
+    "thumbnail": {
+      "src": "assets/lootaroo/feature.png",
+      "width": 1024,
+      "height": 500,
+      "alt": "Lootaroo promotional artwork for the one-thumb island land grab",
+      "credit": "Store artwork"
+    },
+    "social_image": "assets/lootaroo/feature.png",
+    "screenshots": [
+      {
+        "src": "assets/lootaroo/phone-1.jpg",
+        "width": 1080,
+        "height": 1920,
+        "alt": "Lootaroo Android store preview 1 of 3"
+      },
+      {
+        "src": "assets/lootaroo/phone-4.jpg",
+        "width": 1080,
+        "height": 1920,
+        "alt": "Lootaroo Android store preview 2 of 3"
+      },
+      {
+        "src": "assets/lootaroo/phone-7.jpg",
+        "width": 1080,
+        "height": 1920,
+        "alt": "Lootaroo Android store preview 3 of 3"
+      }
+    ],
+    "trailer": null,
+    "platforms": {
+      "android": {
+        "available": false,
+        "url": null
+      },
+      "ios": {
+        "available": false,
+        "url": null
+      },
+      "browser": {
+        "available": false,
+        "url": null
+      }
+    },
+    "tester_optin": {
+      "enabled": false
+    },
+    "privacy": {
+      "url": "lootaroo/privacy",
+      "label": "Lootaroo privacy policy"
+    },
+    "support": {
+      "url": "support/",
+      "label": "Studio support"
+    },
+    "cross_promo_slugs": [
+      "chainfall",
+      "dig-to-hell",
+      "shred-everything"
+    ],
+    "genre": [
+      "Arcade"
+    ],
+    "keywords": "Lootaroo, lasso, Boredom Slayers, Varnwake Studios",
+    "play_optin_url": ""
   }
 ]

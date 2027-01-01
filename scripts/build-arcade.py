@@ -219,6 +219,8 @@ def stage_sentence(game: dict) -> str:
         return f"{title} is in Google Play internal testing"
     if (game.get("status") or "") == "Upcoming closed test":
         return f"{title} has an upcoming closed test"
+    if stage == "coming-soon" and game["id"] == "lootaroo":
+        return "Lootaroo is coming soon. No opt-in yet"
     if stage == "coming-soon":
         return f"{title} is coming soon to Android"
     if stage in {"in-development", "preparing-release"}:
@@ -763,6 +765,8 @@ def game_schema(game, route):
         "author": {"@type": "Organization", "name": "Varnwake Studios", "url": ORIGIN},
         "publisher": {"@type": "Organization", "name": "Varnwake Studios (Boredom Slayers)", "url": ORIGIN + "arcade/"},
     }
+    if game["id"] == "lootaroo":
+        video.pop("playMode")
     crumbs = {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
