@@ -105,6 +105,7 @@ def normalise_game(game: dict) -> dict:
     item["privacy"] = item.get("privacy") or {}
     item["tester_optin"] = item.get("tester_optin") or item.get("testerOptin") or {}
     item["play_optin_url"] = first_value(item, "play_optin_url", "playOptInUrl", default="") or ""
+    item["play_install_url"] = first_value(item, "play_install_url", "playInstallUrl", default="") or ""
     return item
 
 
@@ -388,6 +389,16 @@ def play_optin_href(game) -> str:
     raise ValueError(f'{(game or {}).get("id", "game")}: play_optin_url must be empty or an HTTPS URL')
 
 
+def play_install_href(game) -> str:
+    install = ((game or {}).get("play_install_url") or "").strip()
+    if not install:
+        return ""
+    parsed = urlsplit(install)
+    if parsed.scheme == "https" and parsed.hostname == "play.google.com":
+        return install
+    raise ValueError(f'{(game or {}).get("id", "game")}: play_install_url must be empty or an HTTPS Google Play URL')
+
+
 def tester_href(config, game=None):
     if game:
         game_form = ((game.get("tester_optin") or {}).get("form_url") or "").strip()
@@ -397,6 +408,7 @@ def tester_href(config, game=None):
                 return game_form, True
             raise ValueError(f'{game.get("id", "game")}: tester form URL must be empty or an HTTPS URL')
         play_optin_href(game)
+        play_install_href(game)
     url = config_form_url(config)
     if url:
         parsed = urlsplit(url)
@@ -713,6 +725,12 @@ def platform_links(game, route, config):
                 f'<a class="button" href="{escape(play)}" target="_blank" rel="noopener noreferrer" '
                 f'aria-label="Open the official {escape(game["title"])} Google Play closed-testing opt-in (opens in a new tab)">'
                 f'Open Play opt-in <span aria-hidden="true">↗</span></a>'
+            )
+        install = play_install_href(game)
+        if install:
+            links.append(
+                f'<a class="button" href="{escape(install)}" target="_blank" rel="noopener noreferrer">'
+                f'Install {escape(game["title"])} from Play <span aria-hidden="true">↗</span></a>'
             )
         note = optin.get("note") or stage_sentence(game) + "."
         extra = f" {CHAINFALL_INTERNAL_NOTE}" if game.get("id") == "chainfall" else ""

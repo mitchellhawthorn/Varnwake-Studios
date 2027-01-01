@@ -227,6 +227,15 @@ class SiteRegressionTests(unittest.TestCase):
                     game.get("play_optin_url"),
                     "https://play.google.com/apps/testing/com.varnwake.chainfall",
                 )
+            elif game["id"] == "dig-to-hell":
+                self.assertEqual(
+                    game.get("play_optin_url"),
+                    "https://play.google.com/apps/testing/com.varnwake.digtohell",
+                )
+                self.assertEqual(
+                    game.get("play_install_url"),
+                    "https://play.google.com/store/apps/details?id=com.varnwake.digtohell",
+                )
             else:
                 self.assertEqual(game.get("play_optin_url"), "")
         for relative in TESTER_PAGES:
@@ -268,6 +277,13 @@ class SiteRegressionTests(unittest.TestCase):
         self.assertIn("Member lists and tester emails stay private to group managers", home)
         self.assertNotIn("Open for 18+ Adult Testers", chainfall)
         self.assertIn("https://play.google.com/apps/testing/com.varnwake.chainfall", chainfall)
+        dig = (self.site / "arcade/dig-to-hell/index.html").read_text()
+        self.assertIn("https://play.google.com/apps/testing/com.varnwake.digtohell", dig)
+        self.assertIn("https://play.google.com/store/apps/details?id=com.varnwake.digtohell", dig)
+        self.assertNotIn("TO BE CONFIRMED BY MITCHELL", dig)
+        lootaroo = (self.site / "arcade/lootaroo/index.html").read_text()
+        self.assertIn("Coming soon. No opt-in yet.", lootaroo)
+        self.assertNotIn("play.google.com/apps/testing/com.varnwake.lootaroo", lootaroo)
         self.assertIn("https://groups.google.com/g/boredom-slayers-android-testers", home)
         self.assertIn(OFFICIAL_TESTER_FORM, chainfall)
         self.assertNotIn("publicly available on Google Play", chainfall)
@@ -297,6 +313,10 @@ class SiteRegressionTests(unittest.TestCase):
             "https://groups.google.com/g/boredom-slayers-android-testers",
             "https://play.google.com/apps/testing/com.varnwake.chainfall",
             "https://play.google.com/store/apps/details?id=com.varnwake.chainfall",
+            "https://play.google.com/apps/testing/com.varnwake.digtohell",
+            "https://play.google.com/store/apps/details?id=com.varnwake.digtohell",
+            "Opt in to Dig to Hell",
+            "Install Dig to Hell from Play",
             "same Google account",
             "Joining the group alone is not an opt-in",
             "Joining the group alone does not put you on a game",
@@ -328,8 +348,8 @@ class SiteRegressionTests(unittest.TestCase):
             "docs.google.com/forms",
             "play.google.com/apps/testing/com.varnwake.multiplymayhem",
             "play.google.com/apps/testing/com.varnwake.shredeverything",
-            "play.google.com/apps/testing/com.varnwake.digtohell",
             "play.google.com/apps/testing/com.varnwake.lootaroo",
+            "to be confirmed by mitchell",
             "opt in to lootaroo",
             "cosmetic only",
             "no combat advantage",

@@ -705,7 +705,7 @@
         "enabled": true,
         "label": "Register interest in Android testing",
         "url": "#android-beta-signup",
-        "note": "Dig to Hell opt-in link: TO BE CONFIRMED BY MITCHELL. Dig to Hell install link: TO BE CONFIRMED BY MITCHELL."
+        "note": "Dig to Hell is in the live Android closed test."
       },
       "privacy": {
         "url": "dig-to-hell/privacy",
@@ -726,7 +726,8 @@
         "Casual"
       ],
       "keywords": "Dig to Hell, drilling arcade, Boredom Slayers, Varnwake Studios",
-      "play_optin_url": ""
+      "play_optin_url": "https://play.google.com/apps/testing/com.varnwake.digtohell",
+      "play_install_url": "https://play.google.com/store/apps/details?id=com.varnwake.digtohell"
     },
     {
       "schema_version": "2.0",
