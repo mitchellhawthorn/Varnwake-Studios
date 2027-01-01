@@ -1,6 +1,7 @@
 {
   "files": [
     "arcade/index.html",
+    "arcade/lootaroo/index.html",
     "chainfall/index.html",
     "arcade/multiply-mayhem/index.html",
     "arcade/shred-everything/index.html",

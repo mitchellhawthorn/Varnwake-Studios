@@ -182,7 +182,7 @@
         "enabled": true,
         "label": "Join Android testing",
         "url": "#android-beta-signup",
-        "note": "Chainfall build 54 is in closed testing."
+        "note": "Chainfall is the live 14-day closed test and is not publicly available. 18+ eligibility applies to all Boredom Slayers closed tests. Join the Google Group, complete the sign-up form, then use the Play opt-in link. If you are currently in the Chainfall internal test, leave the internal test first before opting in."
       },
       "privacy": {
         "url": "chainfall/privacy",
@@ -769,35 +769,35 @@
         ]
       ],
       "hero": {
-        "src": "assets/lootaroo/feature.png",
+        "src": "assets/lootaroo/feature.webp",
         "width": 1024,
         "height": 500,
         "alt": "Lootaroo promotional artwork for the one-thumb island land grab",
         "credit": "Store artwork"
       },
       "thumbnail": {
-        "src": "assets/lootaroo/feature.png",
+        "src": "assets/lootaroo/feature.webp",
         "width": 1024,
         "height": 500,
         "alt": "Lootaroo promotional artwork for the one-thumb island land grab",
         "credit": "Store artwork"
       },
-      "social_image": "assets/lootaroo/feature.png",
+      "social_image": "assets/lootaroo/feature.webp",
       "screenshots": [
         {
-          "src": "assets/lootaroo/phone-1.jpg",
+          "src": "assets/lootaroo/phone-1.webp",
           "width": 1080,
           "height": 1920,
           "alt": "Lootaroo Android store preview 1 of 3"
         },
         {
-          "src": "assets/lootaroo/phone-4.jpg",
+          "src": "assets/lootaroo/phone-4.webp",
           "width": 1080,
           "height": 1920,
           "alt": "Lootaroo Android store preview 2 of 3"
         },
         {
-          "src": "assets/lootaroo/phone-7.jpg",
+          "src": "assets/lootaroo/phone-7.webp",
           "width": 1080,
           "height": 1920,
           "alt": "Lootaroo Android store preview 3 of 3"

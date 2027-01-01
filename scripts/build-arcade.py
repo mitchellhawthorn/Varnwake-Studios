@@ -715,8 +715,6 @@ def platform_links(game, route, config):
                 f'Open Play opt-in <span aria-hidden="true">↗</span></a>'
             )
         note = optin.get("note") or stage_sentence(game) + "."
-        if game["id"] == "chainfall":
-            links.append('<a class="button" href="https://play.google.com/store/apps/details?id=com.varnwake.chainfall">Install Chainfall after opting in</a>')
         extra = f" {CHAINFALL_INTERNAL_NOTE}" if game.get("id") == "chainfall" else ""
         links.append(f'<p class="tester-note">{escape(note)} {escape(TESTER_EXPECTATIONS)}{escape(extra)}</p>')
     return f'<div class="hero-actions">{"".join(links)}</div>' if links else ""
