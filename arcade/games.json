@@ -735,24 +735,25 @@
       "slug": "lootaroo",
       "package_id": "com.varnwake.lootaroo",
       "order": 0,
-      "release_stage": "coming-soon",
+      "release_stage": "closed-testing",
       "title": "Lootaroo",
       "seo_title": "Lootaroo | Boredom Slayers by Varnwake Studios",
       "logo": null,
-      "status": "Coming soon. No opt-in yet.",
+      "status": "Android closed test live",
       "featured": false,
       "category": "One-thumb land grab",
       "tags": [
         "arcade",
-        "offline"
+        "offline",
+        "android-testing"
       ],
       "accent_colour": "#f5c76a",
       "tagline": "Twelve outlaws. One island. 100 seconds to own the most of it.",
       "short_description": "Loop land with your lasso and cut rivals’ ropes in a one-thumb race for territory.",
       "description_heading": "Draw the line with your lasso",
       "description": [
-        "Lootaroo is in Google review for closed testing. Coming soon. No opt-in yet.",
-        "Designed for ages 13+. Play offline without an account. Ads are optional and give you a bonus when you choose to watch. Optional purchases are Remove Ads and Starter Pack."
+        "Lootaroo is in the live Android closed test. It is free to play, and you can play offline without an account.",
+        "Ads show only when you choose to watch one for a bonus. Optional purchases are Remove Ads and Starter Pack."
       ],
       "highlights_heading": "On the island",
       "development_targets": [
@@ -820,7 +821,10 @@
         }
       },
       "tester_optin": {
-        "enabled": false
+        "enabled": true,
+        "label": "Register interest in Android testing",
+        "url": "#android-beta-signup",
+        "note": "Lootaroo is in the live Android closed test."
       },
       "privacy": {
         "url": "lootaroo/privacy",
@@ -839,7 +843,8 @@
         "Arcade"
       ],
       "keywords": "Lootaroo, lasso, Boredom Slayers, Varnwake Studios",
-      "play_optin_url": ""
+      "play_optin_url": "https://play.google.com/apps/testing/com.varnwake.lootaroo",
+      "play_install_url": "https://play.google.com/store/apps/details?id=com.varnwake.lootaroo"
     }
   ]
 }

@@ -112,8 +112,8 @@ def normalise_game(game: dict) -> dict:
 EMAIL_RE = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
 TESTER_EXPECTATIONS = (
     "18+ eligibility applies to all Boredom Slayers closed tests. "
-    "Chainfall and Dig to Hell are live Android closed tests. "
-    "Lootaroo, Shred Everything and Multiply Mayhem are coming soon. "
+    "Chainfall, Dig to Hell and Lootaroo are live Android closed tests. "
+    "Shred Everything and Multiply Mayhem are coming soon. "
     "Multiply Mayhem remains rated 13+ on the Play Store. "
     "Join the shared Google Group. The form registers interest. Joining the group alone is not an opt-in. "
     "Use the same Google account to opt in for each open game and install it from Google Play. "
