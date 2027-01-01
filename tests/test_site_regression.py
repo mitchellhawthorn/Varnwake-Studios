@@ -278,9 +278,9 @@ class SiteRegressionTests(unittest.TestCase):
                 relative,
             )
         mayhem_privacy = (self.site / "multiply-mayhem/privacy.html").read_text()
-        self.assertIn("weapon crate", mayhem_privacy)
+        self.assertIn("another stampede", mayhem_privacy)
         self.assertIn("13 and over", mayhem_privacy)
-        self.assertIn("no purchases", mayhem_privacy)
+        self.assertIn("sells nothing for real money", mayhem_privacy)
         chainfall = (self.site / "chainfall/index.html").read_text()
         home = (self.site / "index.html").read_text()
         self.assertIn("Android closed test live", chainfall)

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shred Everything privacy policy | Varnwake Studios</title>
-<meta name="description" content="How Shred Everything handles saved games, ads, privacy choices and purchases.">
+<meta name="description" content="How Shred Everything handles saved games and privacy.">
 <meta name="theme-color" content="#101013">
 <link rel="canonical" href="https://varnwake.com/shred-everything/privacy">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Varnwake Studios">
 <meta property="og:title" content="Shred Everything privacy policy | Varnwake Studios">
-<meta property="og:description" content="How Shred Everything handles saved games, ads, privacy choices and purchases.">
+<meta property="og:description" content="How Shred Everything handles saved games and privacy.">
 <meta property="og:url" content="https://varnwake.com/shred-everything/privacy">
 <meta property="og:image" content="https://varnwake.com/assets/studio.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,30 +29,38 @@
 <p class="eyebrow">Varnwake Studios · Australia</p>
 <h1>Shred Everything privacy policy</h1>
 <div class="prose">
-<p>Effective <time datetime="2026-12-26">26 December 2026</time>. This policy covers Shred Everything for Android (<code>com.varnwake.shredeverything</code>), made by Varnwake Studios. Questions: <a href="mailto:varnwakestudios@gmail.com">varnwakestudios@gmail.com</a></p>
+<p>Effective <time datetime="2027-01-01">1 January 2027</time>. This policy covers Shred Everything for Android (<code>com.varnwake.shredeverything</code>), made by Varnwake Studios. Questions: <a href="mailto:varnwakestudios@gmail.com">varnwakestudios@gmail.com</a></p>
 <h2>In short</h2>
-<p>You can play without an account. Your progress stays on your device, and we never receive it. Versions with ads or purchases use Google services, which process some information as described below. If you buy something, our server checks the purchase with Google.</p>
+<p>You can play Shred Everything offline and without an account. Your progress stays on your device. Ads that you choose to watch and purchases use Google's services and one small server of ours. When the game starts, it asks that server whether the shop is open.</p>
 <h2>What stays on your device</h2>
-<p>Progress, settings, unlocked items and records. You can delete them by uninstalling the game or by clearing its storage in Android settings. Android may keep a backup in your own Google account. We cannot see it.</p>
-<h2>Versions without ads</h2>
-<p>The first test versions contain no ads and no purchases, and they do not ask for internet access. They send no information to us or to anyone else.</p>
-<h2>Versions with ads</h2>
-<p>These versions show ads from Google AdMob. If you choose it, you can watch an ad to repair your machine once and continue the run. Sometimes an ad appears when you return to the menu after a run. The store page then says "Contains ads". Google’s advertising and consent software collects and shares:</p>
-<ul>
-<li>your IP address, from which a general location can be estimated</li>
-<li>how you use the app and its ads, such as starts, taps and video views</li>
-<li>technical information, such as crashes and start-up time</li>
-<li>device identifiers, such as the advertising ID</li>
-</ul>
-<p>Google uses this to show and measure ads, for analytics and to prevent fraud. The information is encrypted while it is sent. Where the law requires it, the game asks for your choice before it requests an ad. You can change that choice under Settings → Privacy options. You can reset or delete the advertising ID in Android settings. Read <a href="https://policies.google.com/technologies/partner-sites">how Google uses this information</a>.</p>
+<p>Progress, coins, garage parts, records and settings. We do not send them to a statistics service. Shred Everything switches Android's cloud backup off, so this information is not copied to a backup in your Google account.</p>
+<p>To erase it, uninstall the game or open Android Settings → Apps → Shred Everything → Storage and clear the app's data. After that we cannot bring your progress back. This does not delete records held by Google or on our server.</p>
+<h2>Ads that you choose</h2>
+<p>In two places you can choose to watch an ad for a bonus: on the results page, for the coins of that sector once more, and in the garage, to try a part for one run. The button says what you get. Nothing loads before you tap. There are no banners and no ads that start by themselves.</p>
+<p>If you choose an ad, Google's Mobile Ads and User Messaging Platform software may process your IP address and the approximate location that follows from it, device or account identifiers, app and ad interactions, diagnostic information and your privacy choices. Google uses this to show and measure ads, manage consent, run its services and prevent fraud. During our test phase the ads are test ads, but the same software is used.</p>
+<p>Where the law requires it, Google asks for your choice before an ad is requested. To review or change it, open Settings → Ad privacy in the game. Withdrawing consent does not undo processing that already took place.</p>
+<p>Read <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a> and <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
 <h2>Purchases</h2>
-<p>Google Play handles every payment. We never receive your card or bank details.</p>
-<p>In versions with a shop, the game creates a random number for your installation. It contains no name, email or device information. When the game starts, it sends this number to our server to ask whether the shop is open. When you buy or restore an item, it also sends the product and Google’s proof of purchase. Our server asks Google whether the purchase is genuine, and whether it was refunded.</p>
-<p>The server stores a code made from your installation’s number, a fingerprint of the purchase, the product and the refund status. We use this to unlock and restore your items, to handle refunds and to prevent fraud. We keep it for as long as the item can be restored. The server runs on Google Cloud in Sydney. To limit abuse, it uses your IP address for a moment and does not store it. We do not sell this information or use it for advertising.</p>
+<p>Google Play handles the payment. We do not receive your card details, name or email address from it. To unlock and restore an item, the game sends the product, Google's purchase token and a random number for your installation to our server. The server asks Google Play whether the purchase is valid.</p>
+<p>The game also contacts our server without a purchase: when it starts, when you return to it, and now and then while it runs. It then sends the random number, and random codes for ad rewards that are still open. It asks whether the shop is open, whether a purchase was refunded and whether a reward is confirmed. Without a connection the game simply goes on.</p>
+<h2>What our server stores</h2>
+<ul>
+<li>The random number for your installation, as a code. It is not linked to your name, email or Google account.</li>
+<li>For a purchase: a fingerprint of the purchase token, the product, and whether it was refunded.</li>
+<li>For a watched ad: a fingerprint of the claim, Google's transaction number, and times.</li>
+</ul>
+<p>We use these records to unlock and restore items, respect refunds and prevent repeated claims. Your results and coins are not sent. Records of ads are deleted after 60 days. Purchase records are kept for as long as the item can be restored. The server runs on Google Cloud in Sydney. To limit abuse, it uses your IP address for a moment and does not store it.</p>
+<h2>Sharing</h2>
+<p>We do not sell your information. Google processes information as described above, under its own policies, and may process it outside your country.</p>
+<h2>Google Play</h2>
+<p>You download the game from Google Play. Google handles information about downloads, updates, ratings and technical problems under its own privacy policy. It may show us statistics and crash reports about the game. If you take part in a test, Google also gives us the feedback you send there.</p>
+<h2>When you contact us</h2>
+<p>We receive your email address, message and attachments through Gmail and use them to answer you. Messages stay in the support mailbox until deleted. You can ask us to remove them.</p>
 <h2>Children</h2>
 <p>Shred Everything is meant for people aged 13 and over. We do not knowingly collect information from younger children.</p>
-<h2>Your rights and contact</h2>
-<p>Depending on where you live, you may ask to see, correct or delete personal information, or complain to a regulator. In Australia that is the Office of the Australian Information Commissioner. We hold what you send us by email and the purchase records described above. Write to <a href="mailto:varnwakestudios@gmail.com">varnwakestudios@gmail.com</a> with the subject "Shred Everything privacy".</p>
+<h2>Your rights and privacy requests</h2>
+<p>Depending on where you live, you may have rights to access, correct, delete or receive a copy of your information, restrict or object to processing, withdraw consent and complain to your local privacy regulator. In Australia that is the Office of the Australian Information Commissioner.</p>
+<p>Email <a href="mailto:varnwakestudios@gmail.com">varnwakestudios@gmail.com</a> with the subject "Shred Everything privacy". Our server's records do not contain your name, so tell us which item you bought and when. We may need to verify your request. Never send passwords, payment details, purchase tokens or complete save files.</p>
 <h2>Changes</h2>
 <p>New versions of this policy appear on this page with a new date.</p>
 </div>
