@@ -30,6 +30,7 @@ TESTER_PAGES = (
     "arcade/multiply-mayhem/index.html",
     "arcade/shred-everything/index.html",
     "arcade/dig-to-hell/index.html",
+    "arcade/lootaroo/index.html",
 )
 
 
@@ -56,6 +57,7 @@ def digest_generated(site: Path) -> str:
         "arcade/multiply-mayhem/index.html",
         "arcade/shred-everything/index.html",
         "arcade/dig-to-hell/index.html",
+        "arcade/lootaroo/index.html",
         "sitemap.xml",
     ]
     for relative in files:
@@ -236,6 +238,15 @@ class SiteRegressionTests(unittest.TestCase):
                     game.get("play_install_url"),
                     "https://play.google.com/store/apps/details?id=com.varnwake.digtohell",
                 )
+            elif game["id"] == "lootaroo":
+                self.assertEqual(
+                    game.get("play_optin_url"),
+                    "https://play.google.com/apps/testing/com.varnwake.lootaroo",
+                )
+                self.assertEqual(
+                    game.get("play_install_url"),
+                    "https://play.google.com/store/apps/details?id=com.varnwake.lootaroo",
+                )
             else:
                 self.assertEqual(game.get("play_optin_url"), "")
         for relative in TESTER_PAGES:
@@ -259,6 +270,7 @@ class SiteRegressionTests(unittest.TestCase):
             "shred-everything/privacy.html",
             "dig-to-hell/privacy.html",
             "multiply-mayhem/privacy.html",
+            "lootaroo/privacy.html",
         ):
             self.assertEqual(
                 (self.site / relative).read_bytes(),
@@ -273,7 +285,7 @@ class SiteRegressionTests(unittest.TestCase):
         home = (self.site / "index.html").read_text()
         self.assertIn("Android closed test live", chainfall)
         self.assertIn("18+ eligibility applies to all Boredom Slayers closed tests", home)
-        self.assertIn("Chainfall and Dig to Hell are live Android closed tests", home)
+        self.assertIn("Chainfall, Dig to Hell and Lootaroo are live Android closed tests", home)
         self.assertIn("Member lists and tester emails stay private to group managers", home)
         self.assertNotIn("Open for 18+ Adult Testers", chainfall)
         self.assertIn("https://play.google.com/apps/testing/com.varnwake.chainfall", chainfall)
@@ -282,8 +294,17 @@ class SiteRegressionTests(unittest.TestCase):
         self.assertIn("https://play.google.com/store/apps/details?id=com.varnwake.digtohell", dig)
         self.assertNotIn("TO BE CONFIRMED BY MITCHELL", dig)
         lootaroo = (self.site / "arcade/lootaroo/index.html").read_text()
-        self.assertIn("Coming soon. No opt-in yet.", lootaroo)
-        self.assertNotIn("play.google.com/apps/testing/com.varnwake.lootaroo", lootaroo)
+        self.assertIn("Android closed test live", lootaroo)
+        self.assertIn("https://play.google.com/apps/testing/com.varnwake.lootaroo", lootaroo)
+        self.assertIn("https://play.google.com/store/apps/details?id=com.varnwake.lootaroo", lootaroo)
+        self.assertIn("free to play", lootaroo)
+        self.assertIn("play offline without an account", lootaroo)
+        self.assertIn("watch one for a bonus", lootaroo)
+        self.assertIn("Remove Ads", lootaroo)
+        self.assertIn("Starter Pack", lootaroo)
+        self.assertNotIn("Coming soon. No opt-in yet.", lootaroo)
+        self.assertNotIn("available now", lootaroo.lower())
+        self.assertNotIn("out now", lootaroo.lower())
         self.assertIn("https://groups.google.com/g/boredom-slayers-android-testers", home)
         self.assertIn(OFFICIAL_TESTER_FORM, chainfall)
         self.assertNotIn("publicly available on Google Play", chainfall)
@@ -317,6 +338,11 @@ class SiteRegressionTests(unittest.TestCase):
             "https://play.google.com/store/apps/details?id=com.varnwake.digtohell",
             "Opt in to Dig to Hell",
             "Install Dig to Hell from Play",
+            "https://play.google.com/apps/testing/com.varnwake.lootaroo",
+            "https://play.google.com/store/apps/details?id=com.varnwake.lootaroo",
+            "Opt in to Lootaroo",
+            "Install Lootaroo from Play",
+            "Read the Lootaroo page",
             "same Google account",
             "Joining the group alone is not an opt-in",
             "Joining the group alone does not put you on a game",
@@ -332,12 +358,6 @@ class SiteRegressionTests(unittest.TestCase):
             "Dig to Hell",
             "Multiply Mayhem",
             "Coming. No opt-in yet.",
-            "Coming soon. No opt-in yet.",
-            "free to play",
-            "play offline without an account",
-            "watch one for a bonus",
-            "Remove Ads",
-            "Starter Pack",
             "varnwakestudios@gmail.com",
             "../support/",
             "assets/chainfall/shot-01-prism-warden-720.webp",
@@ -348,9 +368,7 @@ class SiteRegressionTests(unittest.TestCase):
             "docs.google.com/forms",
             "play.google.com/apps/testing/com.varnwake.multiplymayhem",
             "play.google.com/apps/testing/com.varnwake.shredeverything",
-            "play.google.com/apps/testing/com.varnwake.lootaroo",
             "to be confirmed by mitchell",
-            "opt in to lootaroo",
             "cosmetic only",
             "no combat advantage",
             "no ads",
@@ -368,6 +386,8 @@ class SiteRegressionTests(unittest.TestCase):
             self.assertNotIn(forbidden, lowered, forbidden)
         self.assertNotIn("testers needed", html.lower())
         self.assertNotIn("testers we have", html.lower())
+        self.assertNotIn("Coming soon. No opt-in yet.", html)
+        self.assertNotIn("13+", html.split("Lootaroo")[1][:400] if "Lootaroo" in html else "")
         sitemap = (self.site / "sitemap.xml").read_text()
         self.assertIn("https://varnwake.com/testers/", sitemap)
         for existing in (
