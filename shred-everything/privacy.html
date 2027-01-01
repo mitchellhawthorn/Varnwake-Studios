@@ -41,15 +41,15 @@
 <p>Where the law requires it, Google asks for your choice before an ad is requested. To review or change it, open Settings → Ad privacy in the game. Withdrawing consent does not undo processing that already took place.</p>
 <p>Read <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a> and <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
 <h2>Purchases</h2>
-<p>Google Play handles the payment. We do not receive your card details, name or email address from it. To unlock and restore an item, the game sends the product, Google's purchase token and a random number for your installation to our server. The server asks Google Play whether the purchase is valid.</p>
+<p>Google Play handles the payment. We do not receive your card details, name or email address from it. To unlock and restore an item, the game sends the product, Google's purchase token and a random number for your installation to our server. The server asks Google Play whether the purchase is valid. At checkout the game also gives Google Play a code made from that random number, so that the purchase can be matched to your installation. The code does not contain your name or email address.</p>
 <p>The game also contacts our server without a purchase: when it starts, when you return to it, and now and then while it runs. It then sends the random number, and random codes for ad rewards that are still open. It asks whether the shop is open, whether a purchase was refunded and whether a reward is confirmed. Without a connection the game simply goes on.</p>
 <h2>What our server stores</h2>
 <ul>
-<li>The random number for your installation, as a code. It is not linked to your name, email or Google account.</li>
-<li>For a purchase: a fingerprint of the purchase token, the product, and whether it was refunded.</li>
-<li>For a watched ad: a fingerprint of the claim, Google's transaction number, and times.</li>
+<li>The random number for your installation, as a code. It is not linked to your name, email or Google account. With it, how many ads were claimed on the last day you chose one, and which purchases were refunded.</li>
+<li>For a purchase: a fingerprint of the purchase token, the product, the code from checkout, the codes of the installations that use it, when each of them last had it checked, whether it was a test purchase, and whether it was refunded.</li>
+<li>For a watched ad: a fingerprint of the claim, the code of your installation, the number of our ad unit, Google's transaction number, and times.</li>
 </ul>
-<p>We use these records to unlock and restore items, respect refunds and prevent repeated claims. Your results and coins are not sent. Records of ads are deleted after 60 days. Purchase records are kept for as long as the item can be restored. The server runs on Google Cloud in Sydney. To limit abuse, it uses your IP address for a moment and does not store it.</p>
+<p>We use these records to unlock and restore items, respect refunds and prevent repeated claims. Your results and coins are not sent. Records of single ads are deleted after 60 days. Purchase records and the entry for your installation are kept for as long as items can be restored. The server runs on Google Cloud in Sydney. To limit abuse, it uses your IP address for a moment and does not store it.</p>
 <h2>Sharing</h2>
 <p>We do not sell your information. Google processes information as described above, under its own policies, and may process it outside your country.</p>
 <h2>Google Play</h2>
@@ -60,7 +60,7 @@
 <p>Shred Everything is meant for people aged 13 and over. We do not knowingly collect information from younger children.</p>
 <h2>Your rights and privacy requests</h2>
 <p>Depending on where you live, you may have rights to access, correct, delete or receive a copy of your information, restrict or object to processing, withdraw consent and complain to your local privacy regulator. In Australia that is the Office of the Australian Information Commissioner.</p>
-<p>Email <a href="mailto:varnwakestudios@gmail.com">varnwakestudios@gmail.com</a> with the subject "Shred Everything privacy". Our server's records do not contain your name, so tell us which item you bought and when. We may need to verify your request. Never send passwords, payment details, purchase tokens or complete save files.</p>
+<p>Email <a href="mailto:varnwakestudios@gmail.com">varnwakestudios@gmail.com</a> with the subject "Shred Everything privacy". Our server's records do not contain your name, so tell us which item you bought and when. We may need to verify your request. At present our server has no way to find and delete the records of one player on request. If you ask for that, we will tell you what we can and cannot do. Never send passwords, payment details, purchase tokens or complete save files.</p>
 <h2>Changes</h2>
 <p>New versions of this policy appear on this page with a new date.</p>
 </div>
