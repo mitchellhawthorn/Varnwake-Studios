@@ -178,6 +178,7 @@ p { margin: 1rem 0; color: var(--muted); }
 .testers-coming h2 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); }
 .testers-coming-list { margin: 1.4rem 0 0; padding: 0; list-style: none; display: grid; gap: 1rem; }
 .testers-coming-list li { display: grid; gap: 1rem; padding: 1rem; border: 1px solid var(--line); background: var(--panel); }
+.testers-coming-list li.testers-coming-plain { grid-template-columns: 1fr; }
 .testers-coming-list figure { margin: 0; max-width: 12rem; }
 .testers-coming-list h3 { font-size: 1.55rem; }
 .testers-coming-list .tagline { color: var(--ivory); font-weight: 550; margin-bottom: .35rem; }
@@ -187,6 +188,7 @@ p { margin: 1rem 0; color: var(--muted); }
 @media (min-width: 42rem) {
   .testers-jump { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .testers-coming-list li { grid-template-columns: 9.5rem 1fr; align-items: start; }
+  .testers-coming-list li.testers-coming-plain { grid-template-columns: 1fr; }
   .testers-coming-list figure { max-width: none; }
   .testers-note-grid { grid-template-columns: repeat(3, 1fr); }
 }
